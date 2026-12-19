@@ -29,7 +29,7 @@
     "licence": "MIT",
     "licenceUrl": "https://github.com/cosinekitty/astronomy/blob/master/LICENSE",
     "categorie": "bibliotheque",
-    "usage": "Calcul des positions héliocentriques des planètes à une date donnée.",
+    "usage": "Positions des planètes, heures du Soleil (lever, coucher, crépuscules), saisons, phases, éclipses et rapprochements, calculés dans le navigateur ou au moment de la génération des pages.",
     "obligation": "Conserver la notice de copyright MIT.",
     "notice": "MIT License — Copyright (c) 2019-2025 Don Cross"
   },
@@ -367,5 +367,25 @@
     "categorie": "donnees",
     "usage": "Positions des modules Apollo et des sondes jamais retrouvées par LRO (Luna 9, Luna 13).",
     "obligation": "Citer la NASA (NSSDC)."
+  },
+  {
+    "id": "nasa-sdo",
+    "titre": "Solar Dynamics Observatory — dernières images",
+    "auteur": "NASA / SDO, équipes AIA et HMI",
+    "url": "https://sdo.gsfc.nasa.gov/data/",
+    "licence": "Domaine public (NASA)",
+    "categorie": "donnees",
+    "usage": "Images du Soleil de moins d'une heure, en lumière visible (HMI) et en ultraviolet (AIA 171).",
+    "obligation": "Créditer « NASA/SDO et les équipes AIA, HMI »."
+  },
+  {
+    "id": "imo-essaims",
+    "titre": "Liste de travail des essaims de météores",
+    "auteur": "International Meteor Organization (IMO)",
+    "url": "https://www.imo.net/resources/",
+    "licence": "Données factuelles citées",
+    "categorie": "donnees",
+    "usage": "Longitude du Soleil au maximum, taux horaire zénithal (ZHR) et radiant des principaux essaims d'étoiles filantes.",
+    "obligation": "Citer l'IMO."
   }
 ]

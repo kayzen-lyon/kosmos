@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { etape } from "@/lib/nav"
 import { breadcrumbLd, pageMeta } from "@/lib/seo"
 import { JsonLd } from "@/components/site/json-ld"
 import Link from "next/link"
@@ -19,7 +20,7 @@ export default function PlanetesPage() {
   return (
     <PageShell wide>
       <JsonLd data={breadcrumbLd([{ nom: "Planètes", path: "/planetes" }])} />
-      <PageHeader surtitre="Étape 02" titre="Les planètes">
+      <PageHeader surtitre={etape("/planetes")} titre="Les planètes">
         Huit planètes, et deux planètes naines pour comparer. Les chiffres viennent des fiches de la NASA (NSSDCA).
       </PageHeader>
       <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-carte border border-hairline bg-[hsl(var(--hairline))] lg:grid-cols-5">

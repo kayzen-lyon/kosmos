@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { etape } from "@/lib/nav"
 import { breadcrumbLd, pageMeta } from "@/lib/seo"
 import { JsonLd } from "@/components/site/json-ld"
 import { SceneFrame } from "@/components/scene/scene-frame"
@@ -9,6 +10,8 @@ import { PageSources } from "@/components/site/page-sources"
 import { ConstellationsFileSchema, StarsFileSchema } from "@/lib/data-schemas"
 import { readPublicData } from "@/lib/public-data"
 import { nomAffiche } from "@/lib/stars"
+import { slugConstellation } from "@/lib/constellations"
+import Link from "next/link"
 import { formatNumber, pcToLy } from "@/lib/units"
 
 export const metadata: Metadata = pageMeta({
@@ -27,7 +30,7 @@ export default function CielPage() {
   return (
     <PageShell wide>
       <JsonLd data={breadcrumbLd([{ nom: "Le ciel", path: "/ciel" }])} />
-      <PageHeader surtitre="Étape 03" titre="Le ciel étoilé">
+      <PageHeader surtitre={etape("/ciel")} titre="Le ciel étoilé">
         Toutes les étoiles visibles à l&apos;œil nu dans un ciel très noir, à leur vraie place, et les 88 constellations. Clique sur une
         étoile ou cherche-la par son nom.
       </PageHeader>
@@ -94,12 +97,21 @@ export default function CielPage() {
           <h2 id="constellations" className="mb-3 text-2xl font-semibold">
             Les 88 constellations
           </h2>
+          <p className="mb-4 text-sm text-muted-foreground">
+            Chaque nom ouvre une fiche avec sa carte, ses étoiles et ses objets à voir.{" "}
+            <Link href="/ciel/constellations" className="lien">
+              Voir l&apos;atlas par saison
+            </Link>
+          </p>
           <ul className="columns-2 gap-4 text-sm sm:columns-3">
             {[...cons.constellations]
               .sort((a, b) => a.nom.localeCompare(b.nom, "fr"))
               .map((c) => (
                 <li key={c.id} className="break-inside-avoid py-0.5">
-                  {c.nom} <span className="text-xs text-muted-foreground">({c.id})</span>
+                  <Link href={`/ciel/constellations/${slugConstellation(c)}`} className="lien">
+                    {c.nom}
+                  </Link>{" "}
+                  <span className="text-xs text-muted-foreground">({c.id})</span>
                 </li>
               ))}
           </ul>

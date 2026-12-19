@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { etape } from "@/lib/nav"
 import { absolu, breadcrumbLd, pageMeta } from "@/lib/seo"
 import { JsonLd } from "@/components/site/json-ld"
 import ExoplanetExplorer from "@/components/exoplanets/exoplanet-explorer"
@@ -40,7 +41,7 @@ export default function ExoplanetesPage() {
           distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: absolu("/data/exoplanets.json") },
         }}
       />
-      <PageHeader surtitre="Étape 06" titre="Les exoplanètes">
+      <PageHeader surtitre={etape("/exoplanetes")} titre="Les exoplanètes">
         Une exoplanète tourne autour d&apos;une autre étoile que le Soleil. Le catalogue de la NASA en comptait {formatNumber(total, 0)}{" "}
         confirmées le {date}, date de notre extraction.
       </PageHeader>

@@ -213,7 +213,7 @@ export default function SkyExplorer() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Chercher une étoile, une constellation, une planète…"
             aria-label="Chercher une étoile, une constellation ou une planète"
-            aria-controls="resultats-ciel"
+            aria-controls={query.trim().length >= 2 ? "resultats-ciel" : undefined}
             className="champ w-full rounded-full py-2.5 pl-9 pr-4 backdrop-blur-xl"
           />
         </div>

@@ -10,11 +10,15 @@ const PAGES: [string, string][] = [
   ["/planetes", "Les planètes"],
   ["/planetes/saturne", "Saturne"],
   ["/ciel", "Le ciel étoilé"],
+  ["/ciel/constellations", "Les 88 constellations"],
+  ["/ciel/constellations/orion", "Orion"],
   ["/voisinage", "Notre voisinage stellaire"],
   ["/galaxies", "Les galaxies"],
   ["/exoplanetes", "Les exoplanètes"],
   ["/echelles", "Les échelles de l'Univers"],
   ["/en-direct", "Le ciel en direct"],
+  ["/evenements", "Calendrier du ciel"],
+  ["/soleil", "Le Soleil aujourd'hui"],
   ["/image-du-jour", "Image du jour"],
   ["/asteroides", "Astéroïdes proches"],
   ["/quiz", "Quiz"],
@@ -69,4 +73,26 @@ test("page 404 en français", async ({ page }) => {
   const res = await page.goto("/nexiste-pas")
   expect(res?.status()).toBe(404)
   await expect(page.getByRole("heading", { level: 1 })).toContainText("perdue")
+})
+
+test("la recherche globale trouve une étoile sans accent et ouvre sa constellation", async ({ page }) => {
+  await page.goto("/")
+  await page.keyboard.press("Control+k")
+  await page.getByPlaceholder(/Bételgeuse/).fill("betelgeuse")
+  await page.getByRole("option", { name: /Bételgeuse/ }).click()
+  await expect(page).toHaveURL(/\/ciel\/constellations\/orion$/)
+})
+
+test("le mode nuit reste actif d'une page à l'autre", async ({ page }) => {
+  await page.goto("/soleil")
+  await page.getByRole("button", { name: /Mode nuit/ }).click()
+  await expect(page.locator("html")).toHaveClass(/nuit/)
+  await page.goto("/evenements")
+  await expect(page.locator("html")).toHaveClass(/nuit/)
+})
+
+test("le calendrier du ciel se télécharge au format iCalendar", async ({ request }) => {
+  const res = await request.get("/kosmos-ciel.ics")
+  expect(res.headers()["content-type"]).toContain("text/calendar")
+  expect(await res.text()).toContain("BEGIN:VEVENT")
 })

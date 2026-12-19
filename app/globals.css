@@ -478,3 +478,15 @@ html[data-defile] .en-tete {
 [data-terme][hidden] {
   display: none !important;
 }
+
+/* Mode nuit : un calque rouge en multiplication ne garde que la composante rouge de tout l'écran, scènes 3D comprises. */
+html.nuit::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  /* Rouge un peu atténué : l'écran éblouit moins. Pas de filtre sur <body>, il décrocherait l'en-tête fixe. */
+  background: #d40000;
+  mix-blend-mode: multiply;
+}

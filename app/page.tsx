@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/site/site-footer"
 import { SceneFrame } from "@/components/scene/scene-frame"
 import { GalaxyViewer } from "@/components/scene/scenes"
 import { ConstellationsFileSchema, ExoplanetsFileSchema, MessierFileSchema, StarsFileSchema } from "@/lib/data-schemas"
-import { OUTILS, PARCOURS } from "@/lib/nav"
+import { OUTILS, PARCOURS, etape } from "@/lib/nav"
 import { PLANETS } from "@/lib/planets"
 import { readPublicData } from "@/lib/public-data"
 
@@ -131,7 +131,7 @@ export default function Accueil() {
           <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <p className="eyebrow mb-4">Étape 02 · Les planètes</p>
+                <p className="eyebrow mb-4">{etape("/planetes")} · Les planètes</p>
                 <h2 id="planetes-titre" className="text-h2">
                   Dix mondes, une fiche chacun
                 </h2>

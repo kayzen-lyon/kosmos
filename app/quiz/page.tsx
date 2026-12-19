@@ -10,7 +10,7 @@ import { getSource } from "@/lib/sources"
 export const metadata: Metadata = pageMeta({
   title: "Quiz",
   description:
-    "Trois niveaux de questions sur le Système solaire, les étoiles et les galaxies, avec des réponses expliquées et sourcées.",
+    "Quatre niveaux de questions sur le Système solaire, la Lune, les étoiles et les galaxies, avec des réponses expliquées et sourcées.",
   path: "/quiz",
 })
 

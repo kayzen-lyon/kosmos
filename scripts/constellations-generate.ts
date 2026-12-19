@@ -28,7 +28,8 @@ async function main() {
     return {
       id: f.id,
       nom: n.properties.fr || n.properties.name,
-      latin: n.properties.name,
+      // d3-celestial nomme le Serpent d'après l'un de ses deux morceaux (« Serpens Cauda ») : l'UAI dit « Serpens ».
+      latin: f.id === "Ser" ? "Serpens" : n.properties.name,
       centre: [ra(n.geometry.coordinates[0]), n.geometry.coordinates[1]],
       lignes: f.geometry.coordinates.map((seg) => seg.map(([lon, lat]) => [ra(lon), Number(lat.toFixed(4))])),
     }

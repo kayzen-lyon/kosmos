@@ -2,6 +2,8 @@ import Link from "next/link"
 import { OUTILS, PARCOURS, SITE } from "@/lib/nav"
 import { MenuDetails } from "./menu-details"
 import { NavLink } from "./nav-link"
+import { BoutonNuit } from "./bouton-nuit"
+import { Recherche } from "./recherche"
 
 /** Emblème Kosmos (planète et anneaux), fichier en haute définition pour les écrans Retina. */
 function Logo() {
@@ -39,6 +41,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1 text-sm xl:ml-0">
+          <Recherche />
+          <BoutonNuit />
           <span className="hidden sm:contents">
             <NavLink href="/quiz">Quiz</NavLink>
             <NavLink href="/glossaire">Glossaire</NavLink>

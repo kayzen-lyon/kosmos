@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { etape } from "@/lib/nav"
 import { breadcrumbLd, pageMeta } from "@/lib/seo"
 import { JsonLd } from "@/components/site/json-ld"
 import Link from "next/link"
@@ -20,7 +21,7 @@ export default function SystemeSolairePage() {
   return (
     <PageShell wide>
       <JsonLd data={breadcrumbLd([{ nom: "Système solaire", path: "/systeme-solaire" }])} />
-      <PageHeader surtitre="Étape 01" titre="Le Système solaire">
+      <PageHeader surtitre={etape("/systeme-solaire")} titre="Le Système solaire">
         Les huit planètes et Pluton tournent autour du Soleil. Ici, leurs positions sont <strong>calculées</strong> pour la date choisie :
         fais avancer le temps, change d&apos;échelle, clique sur une planète.
       </PageHeader>

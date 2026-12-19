@@ -16,11 +16,17 @@ export const PARCOURS: NavItem[] = [
   { href: "/echelles", titre: "Échelles", description: "De la Terre à l'Univers observable, par puissances de 10." },
 ]
 
+/** « Étape 03 » : numéro d'une page dans le parcours, calculé pour rester juste quand on ajoute une étape. */
+export const etape = (href: string) => `Étape ${String(PARCOURS.findIndex((p) => p.href === href) + 1).padStart(2, "0")}`
+
 export const OUTILS: NavItem[] = [
   { href: "/en-direct", titre: "En direct", description: "Le ciel de ce soir à Lyon, l'ISS, les aurores et les lancements." },
+  { href: "/evenements", titre: "Calendrier du ciel", description: "Éclipses, étoiles filantes et planètes : les rendez-vous des 12 mois à venir." },
+  { href: "/soleil", titre: "Le Soleil", description: "Lever, coucher, crépuscules et durée du jour pour ta ville." },
+  { href: "/ciel/constellations", titre: "Les 88 constellations", description: "Une fiche par constellation : carte, étoiles, objets à voir." },
   { href: "/image-du-jour", titre: "Image du jour", description: "Une image astronomique choisie chaque jour." },
   { href: "/asteroides", titre: "Astéroïdes proches", description: "Les astéroïdes qui passent près de la Terre cette semaine." },
-  { href: "/quiz", titre: "Quiz", description: "Teste tes connaissances sur trois niveaux." },
+  { href: "/quiz", titre: "Quiz", description: "Teste tes connaissances sur quatre niveaux." },
   { href: "/glossaire", titre: "Glossaire", description: "Les mots de l'astronomie expliqués simplement." },
   { href: "/sources", titre: "Sources", description: "Toutes les données, images et licences utilisées." },
 ]

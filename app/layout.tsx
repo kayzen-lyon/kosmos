@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google"
 import { ScrollState } from "@/components/site/scroll-state"
 import { SiteHeader } from "@/components/site/site-header"
+import { SCRIPT_NUIT } from "@/lib/nuit"
 import { SITE } from "@/lib/nav"
 import { siteLd } from "@/lib/seo"
 import { JsonLd } from "@/components/site/json-ld"
@@ -54,8 +55,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${body.variable} ${display.variable}`}>
+    <html lang="fr" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
+        {/* Mode nuit rouge : appliqué avant le premier affichage pour éviter un éclair blanc. */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_NUIT }} />
         {/* Préconnexion aux serveurs qui fournissent les images affichées depuis leur origine. */}
         <link rel="preconnect" href="https://images-assets.nasa.gov" crossOrigin="" />
         <link rel="dns-prefetch" href="https://apod.nasa.gov" />

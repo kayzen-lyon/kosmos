@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { etape } from "@/lib/nav"
 import { breadcrumbLd, pageMeta } from "@/lib/seo"
 import { JsonLd } from "@/components/site/json-ld"
 import { SceneFrame } from "@/components/scene/scene-frame"
@@ -81,7 +82,7 @@ export default function GalaxiesPage() {
   return (
     <PageShell wide>
       <JsonLd data={breadcrumbLd([{ nom: "Galaxies", path: "/galaxies" }])} />
-      <PageHeader surtitre="Étape 05" titre="Les galaxies">
+      <PageHeader surtitre={etape("/galaxies")} titre="Les galaxies">
         Une galaxie rassemble des milliards d&apos;étoiles, du gaz et de la poussière. Choisis une forme, modifie ses réglages, puis compare
         avec de vraies images prises par les télescopes spatiaux.
       </PageHeader>

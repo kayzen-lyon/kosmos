@@ -40,7 +40,7 @@ export function SuiteParcours({ actuel }: { actuel: string }) {
           <Link href="/quiz" className="group bg-background p-6 text-right transition-colors hover:bg-card sm:p-8">
             <span className="text-sm text-muted-foreground">Parcours terminé →</span>
             <span className="mt-2 block font-display text-2xl font-bold tracking-tight">Tester tes connaissances</span>
-            <span className="mt-1 block text-sm text-muted-foreground">Le quiz, sur trois niveaux.</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Le quiz, sur quatre niveaux.</span>
           </Link>
         )}
       </div>

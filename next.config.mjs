@@ -27,7 +27,7 @@ const securite = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=(), fullscreen=(self)",
+    value: "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), browsing-topics=(), fullscreen=(self)",
   },
   ...(process.env.NODE_ENV === "production" ? [{ key: "Content-Security-Policy", value: csp }] : []),
 ]

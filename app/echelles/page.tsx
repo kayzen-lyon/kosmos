@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { etape } from "@/lib/nav"
 import { breadcrumbLd, pageMeta } from "@/lib/seo"
 import { JsonLd } from "@/components/site/json-ld"
 import { SuiteParcours } from "@/components/site/suite-parcours"
@@ -24,7 +25,7 @@ export default function EchellesPage() {
   return (
     <PageShell>
       <JsonLd data={breadcrumbLd([{ nom: "Échelles", path: "/echelles" }])} />
-      <PageHeader surtitre="Étape 07" titre="Les échelles de l'Univers">
+      <PageHeader surtitre={etape("/echelles")} titre="Les échelles de l'Univers">
         Chaque marche multiplie la taille. Pour garder tout sur une seule page, on compte en <strong>puissances de dix</strong> : 10
         {toSuperscript(3)} = 1 000, 10{toSuperscript(6)} = 1 million. Gagner un exposant, c&apos;est être dix fois plus grand.
       </PageHeader>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { etape } from "@/lib/nav"
 import { breadcrumbLd, pageMeta } from "@/lib/seo"
 import { JsonLd } from "@/components/site/json-ld"
 import { SceneFrame } from "@/components/scene/scene-frame"
@@ -36,7 +37,7 @@ export default function VoisinagePage() {
   return (
     <PageShell wide>
       <JsonLd data={breadcrumbLd([{ nom: "Voisinage", path: "/voisinage" }])} />
-      <PageHeader surtitre="Étape 04" titre="Notre voisinage stellaire">
+      <PageHeader surtitre={etape("/voisinage")} titre="Notre voisinage stellaire">
         Les {stars.length} étoiles connues à moins de 5 parsecs du Soleil, placées à leur vraie distance. Les cercles marquent 1, 2, 3, 4 et
         5 parsecs.
       </PageHeader>
