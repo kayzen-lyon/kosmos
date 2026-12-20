@@ -21,6 +21,7 @@ export function GET() {
   for (const p of [...PARCOURS, ...OUTILS]) e.push(["Pages", p.titre, p.description, p.href])
   e.push(
     ["Pages", "Calendrier lunaire", "Les phases de la Lune mois par mois, super-lunes et éclipses.", "/lune/calendrier"],
+    ["Pages", "Passages de l'ISS", "Quand voir passer la Station spatiale internationale et Tiangong.", "/ce-soir#stations"],
     ["Pages", "Atlas de la Lune", "Mers, cratères et sites d'alunissage sur un globe.", "/lune/carte"],
   )
   for (const p of PLANETS) e.push(["Planètes", p.nom, p.type === "naine" ? "Planète naine" : "Planète", `/planetes/${p.slug}`, p.nomAnglais])

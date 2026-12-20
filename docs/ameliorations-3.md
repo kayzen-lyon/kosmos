@@ -2,7 +2,7 @@
 
 ✅ fait et vérifié dans cette série · ⏳ prévu (voir la [feuille de route](feuille-de-route.md))
 
-Bilan : **63 faites**, 87 prévues. Les points prévus sont classés par phase ; aucun n'est présenté comme fait.
+Bilan : **68 faites**, 82 prévues. Les points prévus sont classés par phase ; aucun n'est présenté comme fait.
 
 ## Nouvelles fonctionnalités faites
 
@@ -75,16 +75,16 @@ Bilan : **63 faites**, 87 prévues. Les points prévus sont classés par phase ;
 
 ## Phase 2 — observer ce soir
 
-64. ⏳ Prévision de nébulosité heure par heure (Open-Meteo).
-65. ⏳ Note « nuit favorable » de 1 à 5 (nuages, Lune, nuit noire).
-66. ⏳ Passages visibles de l'ISS et de Tiangong.
+64. ✅ Prévision de nébulosité heure par heure (Open-Meteo), position arrondie à 10 km.
+65. ✅ Note « nuit favorable » de 1 à 5 (nuages, Lune, nuit noire).
+66. ✅ Passages visibles de l'ISS et de Tiangong, comparés à heavens-above (écart de quelques secondes).
 67. ⏳ Carte du ciel de chaque passage.
-68. ⏳ Page « Que voir ce soir ? » par instrument.
-69. ⏳ Échelle de Bortle expliquée, avec simulation sur la carte du ciel.
+68. ✅ Page « Que voir ce soir ? » par instrument, pour trois moments de la nuit.
+69. ⏳ Simulation de l'échelle de Bortle sur la carte du ciel (l'explication est faite sur « Observer ce soir »).
 70. ⏳ Voyage dans le temps sur la carte du ciel (curseur, ±1 h, ±1 jour).
 71. ⏳ Bouton « voir ce ciel » depuis chaque événement du calendrier.
 72. ⏳ Page « Le ciel du mois », générée et archivée.
-73. ⏳ Page « Cette semaine dans le ciel ».
+73. ✅ « Cette semaine dans le ciel », en bas de la page « Observer ce soir ».
 74. ⏳ Météo de l'espace : vent solaire, indice Kp, alertes NOAA en français.
 75. ⏳ Comètes visibles ce soir (JPL SB Observability).
 76. ⏳ Choix de la ville étendu aux pages Lune et En direct.

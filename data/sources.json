@@ -387,5 +387,16 @@
     "categorie": "donnees",
     "usage": "Longitude du Soleil au maximum, taux horaire zénithal (ZHR) et radiant des principaux essaims d'étoiles filantes.",
     "obligation": "Citer l'IMO."
+  },
+  {
+    "id": "open-meteo",
+    "titre": "Open-Meteo — prévisions météo",
+    "auteur": "Open-Meteo (données des services météorologiques nationaux, dont Météo-France)",
+    "url": "https://open-meteo.com/",
+    "licence": "CC BY 4.0 (données), usage non commercial gratuit",
+    "licenceUrl": "https://open-meteo.com/en/license",
+    "categorie": "donnees",
+    "usage": "Couverture nuageuse heure par heure (totale, basse, moyenne, haute) pour la ville choisie, interrogée côté serveur avec un cache d'une heure.",
+    "obligation": "Citer Open-Meteo et la licence CC BY 4.0."
   }
 ]

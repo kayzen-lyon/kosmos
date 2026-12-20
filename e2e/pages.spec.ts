@@ -17,6 +17,7 @@ const PAGES: [string, string][] = [
   ["/exoplanetes", "Les exoplanètes"],
   ["/echelles", "Les échelles de l'Univers"],
   ["/en-direct", "Le ciel en direct"],
+  ["/ce-soir", "Observer ce soir"],
   ["/evenements", "Calendrier du ciel"],
   ["/soleil", "Le Soleil aujourd'hui"],
   ["/image-du-jour", "Image du jour"],
