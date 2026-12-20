@@ -48,6 +48,7 @@ const nextConfig = {
 
 export default nextConfig
 
-// Donne accès aux liaisons Cloudflare (KV…) pendant « next dev ».
+// Donne accès aux liaisons Cloudflare (KV…) pendant « next dev ». Pas sur Vercel : chaque processus de construction
+// y lancerait son propre simulateur Cloudflare, et leurs bases SQLite se bloquent entre elles (erreur SQLITE_BUSY).
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare"
-initOpenNextCloudflareForDev()
+if (!process.env.VERCEL) initOpenNextCloudflareForDev()
