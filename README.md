@@ -1,4 +1,16 @@
-# Kosmos by KAYZEN
+<h1 align="center">Kosmos by KAYZEN</h1>
+
+<p align="center"><b>Atlas d'astronomie en français : Système solaire à la position réelle des planètes, ciel étoilé, galaxies et exoplanètes en 3D, avec des données ouvertes et sourcées.</b></p>
+
+<p align="center">
+  <a href="https://kosmos.kayzen-lyon.com"><img src="https://img.shields.io/badge/Site-kosmos.kayzen--lyon.com-B7481F" alt="Site : kosmos.kayzen-lyon.com"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-1F3B61" alt="Licence : MIT"></a>
+  <a href="https://kosmos.kayzen-lyon.com"><img src="https://img.shields.io/badge/Plateformes-Web-0BBE6D" alt="Plateformes : Web"></a>
+</p>
+
+<p align="center">
+  <a href="https://kosmos.kayzen-lyon.com"><img src="docs/captures/apercu-site.jpg" alt="Capture d'écran du site Kosmos by KAYZEN" width="860"></a>
+</p>
 
 Site éducatif en français pour explorer l'Univers, du Système solaire aux galaxies lointaines. Il contient des scènes 3D et ne publie que
 des données ouvertes, chacune avec sa source.
@@ -95,3 +107,13 @@ Les **données et images** incluses gardent leur propre licence, détaillée dan
   d'origine avec leur crédit.
 
 Ce site n'est ni affilié à la NASA, ni approuvé par elle.
+
+---
+
+<!-- kayzen-ecosysteme -->
+## Écosystème KAYZEN
+
+Ce projet fait partie des outils publiés par [KAYZEN](https://www.kayzen-lyon.com), agence web et studio produit à Lyon (Tarek Belhadj).
+Autres outils : [Kleaner](https://kleaner.kayzen-lyon.com) (nettoyeur PC) · [KAYZEN Flux](https://flux.kayzen-lyon.com) (vidéos et musiques) · [DocuSûr](https://docusur.kayzen-lyon.com) (PDF locaux) · [Kreate](https://kreate.kayzen-lyon.com) (DESIGN.md) · [Konsent](https://konsent.kayzen-lyon.com) (audit RGPD) · [Kloud](https://kloud.kayzen-lyon.com) (Telegram en lecteur) · [Sillage](https://sillage.kayzen-lyon.com) (audience sans cookie) · [Nexus](https://nexus.kayzen-lyon.com) (SEO et IA) · [Sentinel](https://sentinel.kayzen-lyon.com) (pentest IA) · [Omnillink](https://omnillink.kayzen-lyon.com) (API de liens) · [Kosmos](https://kosmos.kayzen-lyon.com) (astronomie).
+
+Un site, une application ou un outil sur mesure ? [Parlons-en](https://www.kayzen-lyon.com/contact) · contact@kayzen-lyon.fr
