@@ -2,7 +2,7 @@
 
 ✅ fait et vérifié dans cette série · ⏳ prévu (voir la [feuille de route](feuille-de-route.md))
 
-Bilan : **73 faites**, 77 prévues. Les points prévus sont classés par phase ; aucun n'est présenté comme fait.
+Bilan : **82 faites**, 68 prévues. Les points prévus sont classés par phase ; aucun n'est présenté comme fait.
 
 ## Nouvelles fonctionnalités faites
 
@@ -105,20 +105,20 @@ Bilan : **73 faites**, 77 prévues. Les points prévus sont classés par phase ;
 
 ## Phase 3 — apprendre et transmettre
 
-91. ⏳ Espace enseignants.
-92. ⏳ Fiches par niveau : cycle 3, collège, lycée.
-93. ⏳ Activités corrigées à imprimer.
-94. ⏳ Liens avec les programmes scolaires français.
+91. ✅ Espace enseignants.
+92. ✅ Fiches par niveau : cycle 3, collège, lycée.
+93. ✅ Activités corrigées à imprimer.
+94. ✅ Liens avec les programmes scolaires français.
 95. ⏳ Mode enfant (vocabulaire simplifié, texte plus grand).
 96. ⏳ Cartes « Le savais-tu ? ».
 97. ⏳ Mini-jeu : retrouver une constellation sur la carte.
 98. ⏳ Quiz par constellation.
 99. ⏳ Score cumulé et badges, gardés dans le navigateur.
-100. ⏳ Planisphère à imprimer pour la date et le lieu choisis.
-101. ⏳ Carte du ciel du soir à imprimer.
-102. ⏳ Page « Participer » : projets Zooniverse.
-103. ⏳ Signaler un bolide (FRIPON, Vigie-Ciel).
-104. ⏳ Étoiles variables à suivre (Algol, Mira).
+100. ✅ Planisphère à imprimer pour la date et le lieu choisis.
+101. ✅ Carte du ciel du soir à imprimer.
+102. ✅ Page « Participer » : projets Zooniverse.
+103. ✅ Signaler un bolide (FRIPON, Vigie-Ciel).
+104. ✅ Étoiles variables à suivre (Algol, Mira).
 105. ⏳ Images de la semaine Hubble, Webb et ESO, légendées en français.
 106. ⏳ Fiches des étoiles les plus brillantes.
 107. ⏳ Fiches des 110 objets de Messier, avec image.

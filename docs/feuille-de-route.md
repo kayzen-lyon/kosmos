@@ -38,7 +38,7 @@ Fait : page « Observer ce soir » (`/ce-soir`) avec les points 1, 2, 3 et 7, la
 7. **Comètes visibles** (JPL SB Observability, gratuit, sans clé).
 8. Le choix de la ville étendu aux pages Lune et En direct (aujourd'hui calculées pour Lyon).
 
-## Phase 3 — apprendre et transmettre
+## Phase 3 — apprendre et transmettre (en cours : points 1, 3, 4 et 5 faits le 20 décembre 2026)
 
 1. Espace enseignants : fiches par niveau (cycle 3, collège, lycée), activités corrigées, fiches à imprimer.
 2. Mode enfant : vocabulaire simplifié, texte plus grand, cartes « Le savais-tu ? ».

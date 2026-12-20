@@ -20,12 +20,16 @@ export const PARCOURS: NavItem[] = [
 export const etape = (href: string) => `Étape ${String(PARCOURS.findIndex((p) => p.href === href) + 1).padStart(2, "0")}`
 
 export const OUTILS: NavItem[] = [
-  { href: "/en-direct", titre: "En direct", description: "Le ciel de ce soir à Lyon, l'ISS, les aurores et les lancements." },
+  { href: "/en-direct", titre: "En direct", description: "Le ciel de ce soir dans ta ville, l'ISS, les aurores et les lancements." },
   { href: "/ce-soir", titre: "Observer ce soir", description: "Nuages heure par heure, passages de l'ISS et ce qu'on peut voir ce soir." },
   { href: "/ciel-du-mois", titre: "Le ciel du mois", description: "Planètes, Lune, étoiles filantes et constellations du mois, avec les archives." },
   { href: "/evenements", titre: "Calendrier du ciel", description: "Éclipses, étoiles filantes et planètes : les rendez-vous des 12 mois à venir." },
   { href: "/soleil", titre: "Le Soleil", description: "Lever, coucher, crépuscules et durée du jour pour ta ville." },
   { href: "/ciel/constellations", titre: "Les 88 constellations", description: "Une fiche par constellation : carte, étoiles, objets à voir." },
+  { href: "/ciel/carte-a-imprimer", titre: "Carte du ciel à imprimer", description: "Le ciel de ta ville à la date et à l'heure choisies, noir sur blanc." },
+  { href: "/ciel/etoiles-variables", titre: "Étoiles variables", description: "Algol, Mira, Delta Cephei : les prochaines dates pour ta ville." },
+  { href: "/participer", titre: "Participer à la recherche", description: "Classer des galaxies, signaler un bolide, compter les étoiles." },
+  { href: "/enseignants", titre: "Espace enseignants", description: "Activités corrigées à imprimer, du CM1 à la première." },
   { href: "/image-du-jour", titre: "Image du jour", description: "Une image astronomique choisie chaque jour." },
   { href: "/asteroides", titre: "Astéroïdes proches", description: "Les astéroïdes qui passent près de la Terre cette semaine." },
   { href: "/quiz", titre: "Quiz", description: "Teste tes connaissances sur quatre niveaux." },

@@ -3,6 +3,7 @@ import { OUTILS, PARCOURS, SITE } from "@/lib/nav"
 import { PLANETS } from "@/lib/planets"
 import { fichesConstellations } from "@/lib/constellations"
 import { moisArchives } from "@/lib/ciel-du-mois"
+import { FICHES } from "@/lib/enseignants"
 
 /** Plan du site : la date est celle de la construction, le contenu ne changeant qu'à chaque déploiement. */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,5 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...fichesConstellations().map((f) => entree(`/ciel/constellations/${f.slug}`, 0.6)),
     ...OUTILS.map((o) => entree(o.href, o.href === "/sources" ? 0.4 : 0.6)),
     ...moisArchives().map((m) => entree(`/ciel-du-mois/${m}`, 0.5)),
+    ...FICHES.map((f) => entree(`/enseignants/${f.slug}`, 0.5)),
   ]
 }

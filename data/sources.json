@@ -409,5 +409,55 @@
     "categorie": "donnees",
     "usage": "Comètes observables la nuit qui vient depuis Lyon : magnitude, distance, durée d'observation ; cache de 6 heures.",
     "obligation": "Citer le JPL de la NASA comme source."
+  },
+  {
+    "id": "eduscol-programmes",
+    "titre": "Programmes scolaires (cycle 3, cycle 4, lycée)",
+    "auteur": "Ministère de l'Éducation nationale, Eduscol",
+    "url": "https://eduscol.education.fr/",
+    "licence": "Textes officiels, cités",
+    "categorie": "textes",
+    "usage": "Thèmes des programmes en lien avec chaque fiche de l'espace enseignants (sciences et technologie du cycle 3, physique-chimie du cycle 4, enseignement scientifique de première).",
+    "obligation": "Citer le Bulletin officiel ou Eduscol ; vérifier la version en vigueur."
+  },
+  {
+    "id": "gcvs",
+    "titre": "General Catalogue of Variable Stars (GCVS 5.1)",
+    "auteur": "Samus N.N. et al., Institut astronomique Sternberg (Moscou)",
+    "url": "http://www.sai.msu.su/gcvs/gcvs/",
+    "licence": "Données factuelles citées",
+    "categorie": "donnees",
+    "usage": "Type, éclat maximal et minimal, période et époque de référence de Mira et de Delta Cephei.",
+    "obligation": "Citer Samus et al., General Catalogue of Variable Stars, version GCVS 5.1."
+  },
+  {
+    "id": "rasc-algol",
+    "titre": "Observer's Handbook 2025 — minima d'Algol",
+    "auteur": "Société royale d'astronomie du Canada (RASC)",
+    "url": "https://www.rasc.ca/observers-handbook",
+    "licence": "Données factuelles citées",
+    "categorie": "donnees",
+    "usage": "Instant d'un minimum d'Algol (2 janvier 2025, 7 h 53 UT) et période de 2,867321 jours, recoupés avec le calculateur de Sky & Telescope (écart inférieur à 20 minutes).",
+    "obligation": "Citer le RASC Observer's Handbook."
+  },
+  {
+    "id": "zooniverse",
+    "titre": "Zooniverse — sciences participatives",
+    "auteur": "Zooniverse (Université d'Oxford et partenaires)",
+    "url": "https://www.zooniverse.org/",
+    "licence": "Liens",
+    "categorie": "textes",
+    "usage": "Projets d'astronomie ouverts à tous : Galaxy Zoo, Planet Hunters TESS, Backyard Worlds.",
+    "obligation": "Aucune (simples liens)."
+  },
+  {
+    "id": "fripon-vigie-ciel",
+    "titre": "FRIPON et Vigie-Ciel — réseau de caméras et signalement des bolides",
+    "auteur": "Muséum national d'Histoire naturelle et partenaires du réseau FRIPON",
+    "url": "https://www.vigie-ciel.org/",
+    "licence": "Liens",
+    "categorie": "textes",
+    "usage": "Signaler un bolide observé en France et participer à la recherche de météorites.",
+    "obligation": "Aucune (simples liens)."
   }
 ]

@@ -394,6 +394,32 @@
     content: " (" attr(href) ")";
     font-size: 0.8em;
   }
+  .sans-impression {
+    display: none !important;
+  }
+  .seulement-impression {
+    display: inline !important;
+  }
+  /* Fiche élève : pas de corrigé, des lignes pour écrire la réponse. */
+  html[data-impression="eleve"] .corrige,
+  html[data-impression="eleve"] aside[aria-labelledby="sources-page"] {
+    display: none !important;
+  }
+  html[data-impression="eleve"] .lignes-reponse {
+    display: block !important;
+    height: 4.5em;
+    background: repeating-linear-gradient(transparent 0 1.45em, #999 1.45em calc(1.45em + 1px));
+  }
+  .panel,
+  .corrige {
+    background: #fff !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+  }
+}
+.seulement-impression,
+.lignes-reponse {
+  display: none;
 }
 
 /* En-tête : plus dense et ombré dès que la page défile. */
