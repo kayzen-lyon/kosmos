@@ -6,8 +6,9 @@ import { PageSources } from "@/components/site/page-sources"
 import { CarteStations } from "@/components/en-direct/carte-stations"
 import { CompteARebours } from "@/components/en-direct/compte-a-rebours"
 import { GraphiqueKp } from "@/components/en-direct/graphique-kp"
-import { direction, fetchCielCeSoir, HAUTEUR_MIN, nomPhase, type AstreCeSoir } from "@/lib/ciel-ce-soir"
-import { echelleG, fetchAurores, lectureLyon } from "@/lib/aurores"
+import { AuroresSelonLieu, CeSoirSelonLieu } from "@/components/en-direct/selon-le-lieu"
+import { fetchCielCeSoir } from "@/lib/ciel-ce-soir"
+import { echelleG, fetchAurores } from "@/lib/aurores"
 import { fetchLancements } from "@/lib/lancements"
 import { fetchOrbites } from "@/lib/stations"
 import { fetchMeteoEspace, lectureVent } from "@/lib/meteo-espace"
@@ -17,7 +18,7 @@ import { heureParis } from "@/lib/aurores"
 export const metadata: Metadata = pageMeta({
   title: "Le ciel en direct",
   description:
-    "Ce qu'on peut voir ce soir à l'œil nu au-dessus de Lyon, la position de l'ISS et de Tiangong, le risque d'aurores boréales et les prochains lancements de fusées.",
+    "Ce qu'on peut voir ce soir à l'œil nu au-dessus de ta ville, la position de l'ISS et de Tiangong, le risque d'aurores boréales et les prochains lancements de fusées.",
   path: "/en-direct",
 })
 
@@ -52,33 +53,6 @@ const Indisponible = ({ service }: { service: string }) => (
   </p>
 )
 
-function CarteAstre({ a }: { a: AstreCeSoir }) {
-  const v = a.visibilite
-  return (
-    <li className={`panel p-5 ${v.visible ? "" : "opacity-70"}`}>
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="font-display text-lg font-semibold">{a.nom}</h3>
-        {a.magnitude !== null && <span className="font-mono text-xs text-muted-foreground">mag. {formatNumber(a.magnitude, 1)}</span>}
-      </div>
-      {v.visible && v.debut && v.fin && v.meilleur ? (
-        <p className="mt-2 text-sm leading-relaxed text-foreground/90">
-          Visible de <strong>{heure(v.debut)}</strong> à <strong>{heure(v.fin)}</strong>. Au plus haut vers {heure(v.meilleur.date)}, vers
-          le <strong>{direction(v.meilleur.azimut)}</strong>, à {formatNumber(v.meilleur.hauteur, 0)}° au-dessus de l&apos;horizon.
-        </p>
-      ) : (
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Pas visible cette nuit : trop bas ou levé seulement en plein jour.
-        </p>
-      )}
-      {a.lune && (
-        <p className="mt-2 text-sm text-muted-foreground">
-          {nomPhase(a.lune).replace(/^./, (c) => c.toUpperCase())}, éclairée à {formatNumber(a.lune.fraction * 100, 0)} %.
-        </p>
-      )}
-    </li>
-  )
-}
-
 export default async function EnDirectPage() {
   const maintenant = new Date()
   const [ciel, orbites, aurores, lancements, espace] = await Promise.all([
@@ -89,20 +63,19 @@ export default async function EnDirectPage() {
     fetchMeteoEspace(maintenant),
   ])
   const kpRef = aurores ? Math.max(aurores.actuel?.kp ?? 0, aurores.maxPrevu?.kp ?? 0) : 0
-  const lecture = lectureLyon(kpRef)
   const prochain = lancements?.find((l) => l.heurePrecise && new Date(l.date) > maintenant)
 
   return (
     <PageShell>
       <JsonLd data={breadcrumbLd([{ nom: "En direct", path: "/en-direct" }])} />
       <PageHeader surtitre="Outil" titre="Le ciel en direct">
-        Ce qu&apos;on peut voir ce soir au-dessus de Lyon, où se trouvent les stations spatiales en ce moment, s&apos;il y a une chance de
+        Ce qu&apos;on peut voir ce soir au-dessus de ta ville (Lyon si tu n&apos;en choisis pas d&apos;autre), où se trouvent les stations spatiales en ce moment, s&apos;il y a une chance de
         voir des aurores, et les prochaines fusées à décoller, toutes agences confondues.
       </PageHeader>
 
       <nav aria-label="Sections de la page" className="-mt-4 mb-12 flex flex-wrap gap-2">
         {[
-          ["#ce-soir", "Ce soir à Lyon"],
+          ["#ce-soir", "Ce soir"],
           ["#stations", "Stations spatiales"],
           ["#aurores", "Aurores"],
           ["#vent-solaire", "Vent solaire"],
@@ -114,32 +87,8 @@ export default async function EnDirectPage() {
         ))}
       </nav>
 
-      <Section id="ce-soir" surtitre="À l'œil nu" titre="Ce soir au-dessus de Lyon">
-        {!ciel ? (
-          <Indisponible service="le service Miriade de l'IMCCE" />
-        ) : (
-          <>
-            <p className="measure mb-6 text-sm leading-relaxed text-muted-foreground">
-              {ciel.nuit ? (
-                <>
-                  Nuit noire de {heure(ciel.nuit.debut)} à {heure(ciel.nuit.fin)} (nuit du {dateLongue(ciel.nuit.debut)}). Un astre est
-                  compté visible quand il dépasse {HAUTEUR_MIN}° au-dessus de l&apos;horizon. Heures de Paris, à l&apos;heure près.
-                </>
-              ) : (
-                "Le ciel ne devient pas assez sombre cette nuit."
-              )}
-            </p>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {ciel.astres.map((a) => (
-                <CarteAstre key={a.nom} a={a} />
-              ))}
-            </ul>
-            <p className="legende">
-              Magnitude : plus elle est petite, plus l&apos;astre est brillant (Vénus atteint −4, les étoiles les plus faibles visibles en
-              ville sont vers +3).
-            </p>
-          </>
-        )}
+      <Section id="ce-soir" surtitre="À l'œil nu" titre="Ce soir dans ton ciel">
+        <CeSoirSelonLieu initial={ciel} />
       </Section>
 
       <Section id="stations" surtitre="En orbite" titre="L'ISS et Tiangong en ce moment">
@@ -179,17 +128,13 @@ export default async function EnDirectPage() {
                 </p>
                 {aurores.maxPrevu && <p className="mt-1 text-xs text-muted-foreground">{jourHeure(aurores.maxPrevu.date)}</p>}
               </div>
-              <div className="panel p-5">
-                <p className="eyebrow mb-2">Depuis Lyon</p>
-                <p className="font-display text-xl font-semibold">{lecture.niveau}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{lecture.texte}</p>
-              </div>
+              <AuroresSelonLieu kp={kpRef} />
             </div>
             <GraphiqueKp serie={aurores.serie} maintenant={maintenant} />
             <p className="measure mt-6 text-sm leading-relaxed text-muted-foreground">
               L&apos;indice Kp mesure l&apos;agitation du champ magnétique terrien sous l&apos;effet du vent solaire. Plus il est élevé,
-              plus les aurores descendent vers le sud. À la latitude de Lyon, il faut une tempête rare, avec un Kp de 8 ou plus, comme en
-              mai et en octobre 2024.
+              plus les aurores descendent loin des pôles. À la latitude de Lyon, il faut une tempête rare, avec un Kp de 8 ou plus, comme en
+              mai et en octobre 2024. Le seuil indiqué pour ta ville vient de sa latitude géomagnétique, à un point de Kp près.
             </p>
           </>
         )}

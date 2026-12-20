@@ -52,22 +52,52 @@ export const heureParis = (d: Date) =>
 /** Échelle G des tempêtes géomagnétiques de la NOAA : Kp 5 = G1 … Kp 9 = G5. */
 export const echelleG = (kp: number) => (kp >= 5 ? `G${Math.min(5, Math.floor(kp) - 4)}` : null)
 
-/** Ce que l'indice Kp veut dire pour un observateur à Lyon (latitude 46° environ). */
-export function lectureLyon(kp: number): { niveau: string; texte: string } {
-  if (kp >= 8)
+/** Pôle nord géomagnétique (modèle IGRF, 2025), arrondi au dixième de degré. */
+const POLE = { latitude: 80.7, longitude: -72.7 }
+const rad = Math.PI / 180
+
+/** Latitude géomagnétique (modèle du dipôle) : c'est elle, plus que la latitude, qui dit si les aurores descendent jusqu'à un lieu. */
+export function latitudeMagnetique(latitude: number, longitude: number): number {
+  const s =
+    Math.sin(latitude * rad) * Math.sin(POLE.latitude * rad) +
+    Math.cos(latitude * rad) * Math.cos(POLE.latitude * rad) * Math.cos((longitude - POLE.longitude) * rad)
+  return Math.asin(s) / rad
+}
+
+/**
+ * Kp à partir duquel des aurores deviennent possibles, basses sur l'horizon, depuis un lieu.
+ * Le bord de l'ovale auroral descend d'environ 2° de latitude géomagnétique par point de Kp (66,5° à Kp 0) ;
+ * on le voit encore à environ 2,5° de distance. Réglé pour retrouver Kp 8 à Lyon (tempêtes de mai et d'octobre 2024).
+ */
+export const kpNecessaire = (latitude: number, longitude: number) =>
+  Math.round((64 - Math.abs(latitudeMagnetique(latitude, longitude))) / 2.04)
+
+function niveau(kp: number) {
+  if (kp >= 8) return "Tempête sévère"
+  if (kp >= 7) return "Forte tempête"
+  if (kp >= 5) return "Tempête"
+  if (kp >= 4) return "Agité"
+  return "Calme"
+}
+
+/** Ce que l'indice Kp veut dire pour un observateur à un endroit donné. */
+export function lectureAurores(kp: number, lieu: { nom: string; latitude: number; longitude: number }): { niveau: string; texte: string } {
+  const besoin = kpNecessaire(lieu.latitude, lieu.longitude)
+  const horizon = latitudeMagnetique(lieu.latitude, lieu.longitude) >= 0 ? "nord" : "sud"
+  if (besoin > 11) return { niveau: niveau(kp), texte: `Jamais d'aurores à cette latitude : depuis ${lieu.nom}, l'ovale auroral reste toujours trop loin.` }
+  if (besoin > 9)
     return {
-      niveau: "Tempête sévère",
-      texte: "Des aurores peuvent être visibles depuis Lyon, basses sur l'horizon nord, loin des lumières de la ville.",
+      niveau: niveau(kp),
+      texte: `Presque jamais d'aurores à ${lieu.nom} : seules les tempêtes exceptionnelles (Kp 9, comme en mai 2024) en ont montré aussi loin du pôle, surtout en photo.`,
     }
-  if (kp >= 7)
+  if (kp >= besoin)
     return {
-      niveau: "Forte tempête",
-      texte: "Aurores possibles dans le nord de la France ; à Lyon, elles restent rares et très basses sur l'horizon nord.",
+      niveau: niveau(kp),
+      texte: `Des aurores peuvent être visibles depuis ${lieu.nom}, basses sur l'horizon ${horizon}, loin des lumières de la ville.`,
     }
-  if (kp >= 5)
-    return { niveau: "Tempête", texte: "Aurores visibles en Scandinavie, en Écosse, parfois dans le nord de l'Allemagne. Pas à Lyon." }
-  if (kp >= 4) return { niveau: "Agité", texte: "Aurores au-dessus du cercle polaire. Rien à voir depuis Lyon." }
-  return { niveau: "Calme", texte: "Aurores seulement près des pôles. Rien à voir depuis Lyon." }
+  if (kp >= besoin - 1)
+    return { niveau: niveau(kp), texte: `Aurores possibles un peu plus près du pôle. Depuis ${lieu.nom}, il faudrait un Kp de ${besoin} : à surveiller.` }
+  return { niveau: niveau(kp), texte: `Rien à voir depuis ${lieu.nom} : il faudrait un Kp d'au moins ${besoin}.` }
 }
 
 /** Indice Kp observé et prévu par le Space Weather Prediction Center de la NOAA, cache de 30 minutes. */

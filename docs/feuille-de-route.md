@@ -25,10 +25,9 @@ Objectif : faire de Kosmos la référence francophone gratuite pour apprendre le
 - Recherche globale (Ctrl+K ou « / ») : pages, planètes, constellations, objets de Messier, étoiles nommées, glossaire ; sans accents obligatoires.
 - Mode nuit rouge, choix de la ville (30 villes francophones ou position arrondie à 10 km), quiz « La Lune et le ciel », 7 mots de glossaire.
 
-## Phase 2 — observer ce soir (commencée le 20 décembre 2026)
+## Phase 2 — observer ce soir (faite le 20 décembre 2026)
 
-Fait : page « Observer ce soir » (`/ce-soir`) avec les points 1, 2, 3 et 7, la semaine du point 5, le voyage dans le temps (point 4) et la météo de l'espace (point 6, page En direct).
-Reste : le ciel du mois avec archives (point 5) et le choix de la ville sur les pages Lune et En direct (point 8).
+Fait : page « Observer ce soir » (`/ce-soir`) avec les points 1, 2, 3 et 7, la semaine du point 5, le voyage dans le temps (point 4), la météo de l'espace (point 6, page En direct), la page « Le ciel du mois » avec ses archives (`/ciel-du-mois`, point 5) et le choix de la ville sur les pages Lune et En direct (point 8).
 
 1. **Prévision d'observation** pour la ville choisie : nébulosité heure par heure (Open-Meteo, gratuit, CC BY 4.0), Lune, nuit noire ; note de 1 à 5.
 2. **Passages visibles de l'ISS et de Tiangong** : heure, direction, hauteur, éclat (CelesTrak + satellite.js, déjà dans le projet ; cache de 2 h exigé par CelesTrak).

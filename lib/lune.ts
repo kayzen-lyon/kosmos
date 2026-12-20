@@ -60,7 +60,7 @@ export const versEtats = (rep: z.infer<typeof PhysiqueSchema>): EtatLune[] =>
 const MIRIADE_PH = "https://ssp.imcce.fr/webservices/miriade/api/ephemph.php"
 
 /**
- * État physique de la Lune vu de Lyon (libration, éclairage, distance), à une date ou sur une série de dates.
+ * État physique de la Lune vu d'un lieu, Lyon par défaut (libration, éclairage, distance), à une date ou sur une série de dates.
  * Une date passée ou future ne change plus : le cache est long ; « maintenant » est arrondi à l'heure par l'appelant.
  */
 export async function fetchEtatsLune(
@@ -70,13 +70,14 @@ export async function fetchEtatsLune(
   cache = 86400,
   /** Vu du centre de la Terre (code UAI 500) plutôt que de Lyon : distance de référence pour les super-lunes. */
   geocentrique = false,
+  lieu: { latitude: number; longitude: number; altitude?: number } = LYON,
 ): Promise<EtatLune[] | null> {
   const params = new URLSearchParams({
     "-name": "s:Moon",
     "-ep": debut.toISOString().slice(0, 19),
     "-nbd": String(nombre),
     "-step": pas,
-    "-observer": geocentrique ? "500" : `${LYON.latitude},${LYON.longitude},${LYON.altitude}`,
+    "-observer": geocentrique ? "500" : `${lieu.latitude},${lieu.longitude},${lieu.altitude ?? 0}`,
     "-mime": "json",
     "-from": "Kosmos",
   })
@@ -145,10 +146,10 @@ export async function fetchPhases(depuis: Date, nombre: number, cache = 86400): 
   }
 }
 
-/** Décalage de l'heure de Paris sur le temps universel à une date donnée, en heures (1 l'hiver, 2 l'été). */
-export function decalageParis(d: Date): number {
+/** Décalage de l'heure d'un fuseau sur le temps universel à une date donnée, en heures (au quart d'heure près). */
+export function decalage(d: Date, fuseau: string): number {
   const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Paris",
+    timeZone: fuseau,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -158,8 +159,11 @@ export function decalageParis(d: Date): number {
   }).formatToParts(d)
   const v = (t: string) => Number(parts.find((p) => p.type === t)?.value)
   const local = Date.UTC(v("year"), v("month") - 1, v("day"), v("hour"), v("minute"))
-  return Math.round((local - Math.floor(d.getTime() / 60000) * 60000) / 3600000)
+  return Math.round(((local - Math.floor(d.getTime() / 60000) * 60000) / 3600000) * 4) / 4
 }
+
+/** Décalage de l'heure de Paris sur le temps universel, en heures (1 l'hiver, 2 l'été). */
+export const decalageParis = (d: Date) => decalage(d, "Europe/Paris")
 
 export const JourSchema = z.object({
   properties: z.object({
@@ -168,7 +172,7 @@ export const JourSchema = z.object({
 })
 
 export interface JourLune {
-  /** Heures de Paris « HH:MM », ou null si le phénomène n'a pas lieu ce jour-là. */
+  /** Heures locales « HH:MM », ou null si le phénomène n'a pas lieu ce jour-là. */
   lever: string | null
   passage: string | null
   coucher: string | null
@@ -179,12 +183,15 @@ export function versJour(rep: z.infer<typeof JourSchema>): JourLune {
   return { lever: t("Rise"), passage: t("Upper Transit"), coucher: t("Set") }
 }
 
-/** Lever, passage au méridien et coucher de la Lune à Lyon pour un jour donné (heure de Paris), d'après l'USNO. */
-export async function fetchJourLune(jourParis: string): Promise<JourLune | null> {
-  // L'USNO applique les règles d'heure d'été américaines : on lui donne donc le décalage exact de Paris ce jour-là.
-  const tz = decalageParis(new Date(`${jourParis}T12:00:00Z`))
+/** Lever, passage au méridien et coucher de la Lune pour un jour donné (heure du lieu, Lyon par défaut), d'après l'USNO. */
+export async function fetchJourLune(
+  jourLocal: string,
+  lieu: { latitude: number; longitude: number; fuseau: string } = { ...LYON, fuseau: "Europe/Paris" },
+): Promise<JourLune | null> {
+  // L'USNO applique les règles d'heure d'été américaines : on lui donne donc le décalage exact du lieu ce jour-là.
+  const tz = decalage(new Date(`${jourLocal}T12:00:00Z`), lieu.fuseau)
   try {
-    const res = await fetch(`${USNO}/rstt/oneday?date=${jourParis}&coords=${LYON.latitude},${LYON.longitude}&tz=${tz}&dst=false`, {
+    const res = await fetch(`${USNO}/rstt/oneday?date=${jourLocal}&coords=${lieu.latitude},${lieu.longitude}&tz=${tz}&dst=false`, {
       next: { revalidate: 86400 * 30 },
       signal: AbortSignal.timeout(15_000),
     })

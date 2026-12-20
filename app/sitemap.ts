@@ -2,11 +2,12 @@ import type { MetadataRoute } from "next"
 import { OUTILS, PARCOURS, SITE } from "@/lib/nav"
 import { PLANETS } from "@/lib/planets"
 import { fichesConstellations } from "@/lib/constellations"
+import { moisArchives } from "@/lib/ciel-du-mois"
 
 /** Plan du site : la date est celle de la construction, le contenu ne changeant qu'à chaque déploiement. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const maintenant = new Date()
-  const quotidien = new Set(["/lune", "/lune/calendrier", "/en-direct", "/image-du-jour", "/asteroides", "/soleil", "/evenements", "/ce-soir"])
+  const quotidien = new Set(["/lune", "/lune/calendrier", "/en-direct", "/image-du-jour", "/asteroides", "/soleil", "/evenements", "/ce-soir", "/ciel-du-mois"])
   const entree = (href: string, priority: number): MetadataRoute.Sitemap[number] => ({
     url: new URL(href, SITE.url).toString(),
     lastModified: maintenant,
@@ -21,5 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PLANETS.map((p) => entree(`/planetes/${p.slug}`, 0.7)),
     ...fichesConstellations().map((f) => entree(`/ciel/constellations/${f.slug}`, 0.6)),
     ...OUTILS.map((o) => entree(o.href, o.href === "/sources" ? 0.4 : 0.6)),
+    ...moisArchives().map((m) => entree(`/ciel-du-mois/${m}`, 0.5)),
   ]
 }

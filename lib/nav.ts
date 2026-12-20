@@ -22,6 +22,7 @@ export const etape = (href: string) => `Étape ${String(PARCOURS.findIndex((p) =
 export const OUTILS: NavItem[] = [
   { href: "/en-direct", titre: "En direct", description: "Le ciel de ce soir à Lyon, l'ISS, les aurores et les lancements." },
   { href: "/ce-soir", titre: "Observer ce soir", description: "Nuages heure par heure, passages de l'ISS et ce qu'on peut voir ce soir." },
+  { href: "/ciel-du-mois", titre: "Le ciel du mois", description: "Planètes, Lune, étoiles filantes et constellations du mois, avec les archives." },
   { href: "/evenements", titre: "Calendrier du ciel", description: "Éclipses, étoiles filantes et planètes : les rendez-vous des 12 mois à venir." },
   { href: "/soleil", titre: "Le Soleil", description: "Lever, coucher, crépuscules et durée du jour pour ta ville." },
   { href: "/ciel/constellations", titre: "Les 88 constellations", description: "Une fiche par constellation : carte, étoiles, objets à voir." },

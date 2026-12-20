@@ -46,13 +46,19 @@ export const versPoints = (rep: z.infer<typeof MiriadeSchema>): Point[] =>
     phase: l.Phase ?? null,
   }))
 
+/** Lieu d'observation pour l'IMCCE : latitude et longitude en degrés (est positif), altitude en mètres. */
+export type Observateur = { latitude: number; longitude: number; altitude?: number }
+
 /**
- * Fenêtre de la soirée observée : de 16 h à 7 h en temps universel, par pas d'une heure.
- * Avant 10 h UTC, c'est la nuit qui s'achève ; ensuite, celle qui arrive.
+ * Fenêtre de la soirée observée : de 16 h à 7 h à l'heure solaire du lieu (en temps universel à Lyon), par pas d'une heure.
+ * Avant 10 h, c'est la nuit qui s'achève ; ensuite, celle qui arrive.
  */
-export function fenetreSoiree(maintenant: Date): { debut: Date; heures: number } {
-  const debut = new Date(Date.UTC(maintenant.getUTCFullYear(), maintenant.getUTCMonth(), maintenant.getUTCDate(), 16))
-  if (maintenant.getUTCHours() < 10) debut.setUTCDate(debut.getUTCDate() - 1)
+export function fenetreSoiree(maintenant: Date, longitude = LYON.longitude): { debut: Date; heures: number } {
+  // Une heure de décalage par tranche de 15° de longitude.
+  const decalage = Math.round(longitude / 15) * 3_600_000
+  const local = new Date(maintenant.getTime() + decalage)
+  const debut = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate(), 16) - decalage)
+  if (local.getUTCHours() < 10) debut.setUTCDate(debut.getUTCDate() - 1)
   return { debut, heures: 16 }
 }
 
@@ -105,15 +111,15 @@ export function nomPhase({ fraction, croissante }: { fraction: number; croissant
 
 const MIRIADE = "https://ssp.imcce.fr/webservices/miriade/api/ephemcc.php"
 
-/** Éphémérides horaires d'un objet vu de Lyon (hauteur et azimut), cache d'une heure. */
-async function ephemerides(id: string, debut: Date, heures: number): Promise<Point[] | null> {
+/** Éphémérides horaires d'un objet vu d'un lieu (hauteur et azimut), cache d'une heure. */
+async function ephemerides(id: string, debut: Date, heures: number, lieu: Observateur): Promise<Point[] | null> {
   const params = new URLSearchParams({
     "-name": id,
     "-ep": debut.toISOString().slice(0, 19),
     "-nbd": String(heures),
     "-step": "1h",
     // Miriade attend la latitude puis la longitude (vérifié avec le temps sidéral renvoyé).
-    "-observer": `${LYON.latitude},${LYON.longitude},${LYON.altitude}`,
+    "-observer": `${lieu.latitude},${lieu.longitude},${lieu.altitude ?? 0}`,
     "-tcoor": "5",
     "-mime": "json",
     "-from": "Kosmos",
@@ -140,12 +146,12 @@ export interface CielCeSoir {
   astres: AstreCeSoir[]
 }
 
-/** Ce qu'on peut voir à l'œil nu ce soir au-dessus de Lyon. Renvoie null si le service de l'IMCCE ne répond pas. */
-export async function fetchCielCeSoir(maintenant = new Date()): Promise<CielCeSoir | null> {
-  const { debut, heures } = fenetreSoiree(maintenant)
+/** Ce qu'on peut voir à l'œil nu ce soir au-dessus d'un lieu (Lyon par défaut). Renvoie null si le service de l'IMCCE ne répond pas. */
+export async function fetchCielCeSoir(maintenant = new Date(), lieu: Observateur = LYON): Promise<CielCeSoir | null> {
+  const { debut, heures } = fenetreSoiree(maintenant, lieu.longitude)
   const [soleil, ...autres] = await Promise.all([
-    ephemerides("p:Sun", debut, heures),
-    ...OBJETS_CIEL.map((o) => ephemerides(o.id, debut, heures)),
+    ephemerides("p:Sun", debut, heures, lieu),
+    ...OBJETS_CIEL.map((o) => ephemerides(o.id, debut, heures, lieu)),
   ])
   if (!soleil) return null
   const astres: AstreCeSoir[] = []

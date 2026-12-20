@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { degreesLat, degreesLong, eciToGeodetic, gstime, json2satrec, propagate, type OMMJsonObject } from "satellite.js"
 import type { OrbiteStation } from "@/lib/stations"
-import { LYON } from "@/lib/ciel-ce-soir"
+import { useLieu } from "@/components/site/choix-lieu"
 import { formatNumber } from "@/lib/units"
 
 const L = 1000
@@ -59,6 +59,7 @@ const STYLES = [
 export function CarteStations({ orbites }: { orbites: OrbiteStation[] }) {
   const satrecs = useMemo(() => orbites.map((o) => json2satrec(o.omm as unknown as OMMJsonObject)), [orbites])
   const [date, setDate] = useState<Date | null>(null)
+  const [lieu] = useLieu()
 
   useEffect(() => {
     setDate(new Date())
@@ -94,10 +95,10 @@ export function CarteStations({ orbites }: { orbites: OrbiteStation[] }) {
             />
           ))}
           <g>
-            <circle cx={x(LYON.longitude)} cy={y(LYON.latitude)} r="3" fill="white" />
+            <circle cx={x(lieu.longitude)} cy={y(lieu.latitude)} r="3" fill="white" />
             <text
-              x={x(LYON.longitude) + 7}
-              y={y(LYON.latitude) + 4}
+              x={x(lieu.longitude) + 7}
+              y={y(lieu.latitude) + 4}
               fill="white"
               fontSize="13"
               className="font-mono"
@@ -105,7 +106,7 @@ export function CarteStations({ orbites }: { orbites: OrbiteStation[] }) {
               stroke="black"
               strokeWidth="3"
             >
-              Lyon
+              {lieu.nom}
             </text>
           </g>
           {traces.map((segs, i) =>

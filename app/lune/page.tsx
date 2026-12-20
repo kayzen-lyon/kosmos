@@ -11,7 +11,7 @@ import { donneesLune } from "@/lib/lune-donnees"
 export const metadata: Metadata = pageMeta({
   title: "La Lune en ce moment",
   description:
-    "La Lune telle qu'elle est maintenant au-dessus de Lyon : phase, éclairage réel, libration, distance, lever et coucher, calculés avec l'IMCCE et l'USNO, pour n'importe quelle date.",
+    "La Lune telle qu'elle est maintenant au-dessus de ta ville : phase, éclairage réel, libration, distance, lever et coucher, calculés avec l'IMCCE et l'USNO, pour n'importe quelle date.",
   path: "/lune",
 })
 
@@ -31,7 +31,7 @@ export default async function LunePage() {
     <PageShell wide>
       <JsonLd data={breadcrumbLd([{ nom: "La Lune", path: "/lune" }])} />
       <PageHeader surtitre="Notre satellite" titre="La Lune en ce moment">
-        La Lune telle qu&apos;elle se présente au-dessus de Lyon : sa phase, mais aussi son léger balancement (la libration), son
+        La Lune telle qu&apos;elle se présente au-dessus de ta ville (Lyon si tu n&apos;en choisis pas d&apos;autre) : sa phase, mais aussi son léger balancement (la libration), son
         inclinaison et sa distance, calculés par l&apos;Institut de mécanique céleste de Paris. Change la date pour la voir à n&apos;importe
         quel moment, entre 1900 et 2100.
       </PageHeader>

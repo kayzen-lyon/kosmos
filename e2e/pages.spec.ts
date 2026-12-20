@@ -19,6 +19,8 @@ const PAGES: [string, string][] = [
   ["/en-direct", "Le ciel en direct"],
   ["/ce-soir", "Observer ce soir"],
   ["/evenements", "Calendrier du ciel"],
+  ["/ciel-du-mois", "Le ciel d"],
+  ["/ciel-du-mois/2026-08", "Le ciel d'août 2026"],
   ["/soleil", "Le Soleil aujourd'hui"],
   ["/image-du-jour", "Image du jour"],
   ["/asteroides", "Astéroïdes proches"],

@@ -2,15 +2,16 @@
 
 import { useEffect, useRef, useState } from "react"
 import { DisqueLune } from "./disque-lune"
+import { ChoixLieu, useLieu } from "@/components/site/choix-lieu"
+import { LIEU_DEFAUT } from "@/lib/lieux"
 import { ageLune, estCroissante, LUNAISON, NOM_PHASE, nomPhaseLune } from "@/lib/lune"
 import type { DonneesLune } from "@/lib/lune-donnees"
 import { formatNumber } from "@/lib/units"
 
-const PARIS = "Europe/Paris"
-const dateHeure = (iso: string) =>
-  new Date(iso).toLocaleString("fr-FR", { timeZone: PARIS, weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })
-const datePhase = (iso: string) =>
-  new Date(iso).toLocaleString("fr-FR", { timeZone: PARIS, weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
+const dateHeure = (iso: string, fuseau: string) =>
+  new Date(iso).toLocaleString("fr-FR", { timeZone: fuseau, weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })
+const datePhase = (iso: string, fuseau: string) =>
+  new Date(iso).toLocaleString("fr-FR", { timeZone: fuseau, weekday: "short", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
 const heure = (hhmm: string | null) => (hhmm ? hhmm.replace(":", " h ") : "—")
 
 /** Valeur d'un champ « datetime-local » (heure locale du navigateur). */
@@ -27,17 +28,23 @@ export function ExplorateurLune({ initial }: { initial: DonneesLune }) {
   const [etat, setEtat] = useState<"pret" | "chargement" | "erreur">("pret")
   const [message, setMessage] = useState("")
   const premier = useRef(true)
+  const [lieu] = useLieu()
+  const defaut = lieu.latitude === LIEU_DEFAUT.latitude && lieu.longitude === LIEU_DEFAUT.longitude
+  const { latitude, longitude, fuseau } = lieu
+  const nom = lieu.id === "position" ? "ta position" : lieu.nom
 
   useEffect(() => {
+    // Les données reçues du serveur valent pour Lyon, maintenant : rien à recharger tant qu'on n'a changé ni la date ni le lieu.
     if (premier.current) {
       premier.current = false
-      return
+      if (defaut) return
     }
     const ctrl = new AbortController()
     const t = window.setTimeout(async () => {
       setEtat("chargement")
       try {
-        const r = await fetch(`/api/lune?date=${encodeURIComponent(date.toISOString())}`, { signal: ctrl.signal })
+        const ou = defaut ? "" : `&lat=${latitude}&lon=${longitude}&fuseau=${encodeURIComponent(fuseau)}`
+        const r = await fetch(`/api/lune?date=${encodeURIComponent(date.toISOString())}${ou}`, { signal: ctrl.signal })
         const j = await r.json()
         if (!r.ok) throw new Error(j.erreur ?? "Erreur")
         setDonnees(j)
@@ -52,7 +59,7 @@ export function ExplorateurLune({ initial }: { initial: DonneesLune }) {
       ctrl.abort()
       window.clearTimeout(t)
     }
-  }, [date])
+  }, [date, defaut, latitude, longitude, fuseau])
 
   const e = donnees.etat
   const croissante = estCroissante(e)
@@ -67,7 +74,7 @@ export function ExplorateurLune({ initial }: { initial: DonneesLune }) {
         <div className={`relative transition-opacity duration-300 ${etat === "chargement" ? "opacity-60" : ""}`}>
           <DisqueLune
             vue={{ centre: e.centre, anglePole: e.anglePole, soleil: e.soleil }}
-            label={`La Lune le ${dateHeure(e.date)} : ${phase.toLowerCase()}, éclairée à ${formatNumber(e.fraction * 100, 0)} %`}
+            label={`La Lune le ${dateHeure(e.date, fuseau)} : ${phase.toLowerCase()}, éclairée à ${formatNumber(e.fraction * 100, 0)} %`}
           />
           {/* Repères célestes : nord en haut, est à gauche, comme quand on regarde le ciel. */}
           <span aria-hidden className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-6 font-mono text-[0.6875rem] text-muted-foreground">
@@ -81,11 +88,12 @@ export function ExplorateurLune({ initial }: { initial: DonneesLune }) {
           </span>
         </div>
         <figcaption className="legende text-center">
-          Rendu calculé pour Lyon : orientation, libration et éclairage d&apos;après l&apos;IMCCE. Nord céleste en haut, est à gauche.
+          Rendu calculé pour {nom} : orientation, libration et éclairage d&apos;après l&apos;IMCCE. Nord céleste en haut, est à gauche.
         </figcaption>
       </figure>
 
       <div className="space-y-6">
+        <ChoixLieu />
         <div className="panel p-5">
           <label htmlFor="date-lune" className="eyebrow mb-3">
             Date et heure (heure de ton appareil)
@@ -120,7 +128,7 @@ export function ExplorateurLune({ initial }: { initial: DonneesLune }) {
             </button>
           </div>
           <p role="status" aria-live="polite" className="mt-3 min-h-5 text-xs text-muted-foreground">
-            {etat === "chargement" ? "Calcul en cours…" : etat === "erreur" ? message : `Calculé pour le ${dateHeure(e.date)}.`}
+            {etat === "chargement" ? "Calcul en cours…" : etat === "erreur" ? message : `Calculé pour le ${dateHeure(e.date, fuseau)}, heure de ${nom}.`}
           </p>
         </div>
 
@@ -140,10 +148,10 @@ export function ExplorateurLune({ initial }: { initial: DonneesLune }) {
 
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-carte border border-hairline bg-[hsl(var(--hairline))] text-sm">
           {[
-            ["Distance depuis Lyon", `${formatNumber(e.distanceKm, 0)} km`],
+            ["Distance", `${formatNumber(e.distanceKm, 0)} km`],
             ["Taille dans le ciel", `${formatNumber(diametre, 1)}′ d'arc`],
-            ["Lever à Lyon", heure(donnees.jour?.lever ?? null)],
-            ["Coucher à Lyon", heure(donnees.jour?.coucher ?? null)],
+            ["Lever", heure(donnees.jour?.lever ?? null)],
+            ["Coucher", heure(donnees.jour?.coucher ?? null)],
             ["Au plus haut", heure(donnees.jour?.passage ?? null)],
             ["Magnitude", e.magnitude === null ? "—" : formatNumber(e.magnitude, 1)],
           ].map(([k, v]) => (
@@ -154,7 +162,8 @@ export function ExplorateurLune({ initial }: { initial: DonneesLune }) {
           ))}
         </dl>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Lever, coucher et passage : heures de Paris pour la journée choisie, d&apos;après l&apos;USNO. Un tiret signifie que le phénomène
+          Distance mesurée depuis {nom}. Lever, coucher et passage : heures locales de {nom} pour la journée choisie, d&apos;après
+          l&apos;USNO. Un tiret signifie que le phénomène
           n&apos;a pas lieu ce jour-là (la Lune se lève environ 50 minutes plus tard chaque jour).
         </p>
 
@@ -175,7 +184,7 @@ export function ExplorateurLune({ initial }: { initial: DonneesLune }) {
               {donnees.prochaines.map((p) => (
                 <li key={p.date} className="flex justify-between gap-4 py-2">
                   <span>{NOM_PHASE[p.type]}</span>
-                  <span className="font-mono text-xs tabular-nums text-muted-foreground">{datePhase(p.date)}</span>
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">{datePhase(p.date, fuseau)}</span>
                 </li>
               ))}
             </ul>
