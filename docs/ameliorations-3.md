@@ -2,7 +2,7 @@
 
 ✅ fait et vérifié dans cette série · ⏳ prévu (voir la [feuille de route](feuille-de-route.md))
 
-Bilan : **68 faites**, 82 prévues. Les points prévus sont classés par phase ; aucun n'est présenté comme fait.
+Bilan : **71 faites**, 79 prévues. Les points prévus sont classés par phase ; aucun n'est présenté comme fait.
 
 ## Nouvelles fonctionnalités faites
 
@@ -81,12 +81,12 @@ Bilan : **68 faites**, 82 prévues. Les points prévus sont classés par phase ;
 67. ⏳ Carte du ciel de chaque passage.
 68. ✅ Page « Que voir ce soir ? » par instrument, pour trois moments de la nuit.
 69. ⏳ Simulation de l'échelle de Bortle sur la carte du ciel (l'explication est faite sur « Observer ce soir »).
-70. ⏳ Voyage dans le temps sur la carte du ciel (curseur, ±1 h, ±1 jour).
+70. ✅ Voyage dans le temps sur la carte du ciel (date et heure, ±1 h, ±1 jour), avec l'horizon, les points cardinaux et la couleur du ciel selon l'heure, pour la ville choisie.
 71. ⏳ Bouton « voir ce ciel » depuis chaque événement du calendrier.
 72. ⏳ Page « Le ciel du mois », générée et archivée.
 73. ✅ « Cette semaine dans le ciel », en bas de la page « Observer ce soir ».
-74. ⏳ Météo de l'espace : vent solaire, indice Kp, alertes NOAA en français.
-75. ⏳ Comètes visibles ce soir (JPL SB Observability).
+74. ✅ Météo de l'espace : vent solaire, champ magnétique, indice Kp, bulletins NOAA des 48 dernières heures en français.
+75. ✅ Comètes visibles ce soir (JPL SB Observability), avec un message clair quand aucune n'est assez brillante.
 76. ⏳ Choix de la ville étendu aux pages Lune et En direct.
 77. ⏳ Calendrier du ciel recalculé pour la ville choisie.
 78. ⏳ Occultations d'étoiles brillantes par la Lune.

@@ -97,3 +97,15 @@ test("le calendrier du ciel se télécharge au format iCalendar", async ({ reque
   expect(res.headers()["content-type"]).toContain("text/calendar")
   expect(await res.text()).toContain("BEGIN:VEVENT")
 })
+
+test("la carte du ciel avance d'un jour et revient à maintenant", async ({ page }) => {
+  await page.goto("/ciel")
+  const champ = page.getByLabel("Date et heure (heure de ton appareil)")
+  await expect(champ).toBeVisible({ timeout: 30_000 })
+  const avant = await champ.inputValue()
+  await page.getByRole("button", { name: "Avancer d'un jour" }).click()
+  const apres = await champ.inputValue()
+  expect(Date.parse(apres) - Date.parse(avant)).toBe(86_400_000)
+  await page.getByRole("button", { name: "Maintenant" }).click()
+  expect(Math.abs(Date.parse(await champ.inputValue()) - Date.parse(avant))).toBeLessThan(3 * 60_000)
+})

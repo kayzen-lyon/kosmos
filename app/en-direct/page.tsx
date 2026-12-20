@@ -10,6 +10,7 @@ import { direction, fetchCielCeSoir, HAUTEUR_MIN, nomPhase, type AstreCeSoir } f
 import { echelleG, fetchAurores, lectureLyon } from "@/lib/aurores"
 import { fetchLancements } from "@/lib/lancements"
 import { fetchOrbites } from "@/lib/stations"
+import { fetchMeteoEspace, lectureVent } from "@/lib/meteo-espace"
 import { formatNumber } from "@/lib/units"
 import { heureParis } from "@/lib/aurores"
 
@@ -80,11 +81,12 @@ function CarteAstre({ a }: { a: AstreCeSoir }) {
 
 export default async function EnDirectPage() {
   const maintenant = new Date()
-  const [ciel, orbites, aurores, lancements] = await Promise.all([
+  const [ciel, orbites, aurores, lancements, espace] = await Promise.all([
     fetchCielCeSoir(maintenant),
     fetchOrbites(),
     fetchAurores(maintenant),
     fetchLancements(),
+    fetchMeteoEspace(maintenant),
   ])
   const kpRef = aurores ? Math.max(aurores.actuel?.kp ?? 0, aurores.maxPrevu?.kp ?? 0) : 0
   const lecture = lectureLyon(kpRef)
@@ -103,6 +105,7 @@ export default async function EnDirectPage() {
           ["#ce-soir", "Ce soir à Lyon"],
           ["#stations", "Stations spatiales"],
           ["#aurores", "Aurores"],
+          ["#vent-solaire", "Vent solaire"],
           ["#lancements", "Lancements"],
         ].map(([href, nom]) => (
           <a key={href} href={href} className="pastille">
@@ -188,6 +191,68 @@ export default async function EnDirectPage() {
               plus les aurores descendent vers le sud. À la latitude de Lyon, il faut une tempête rare, avec un Kp de 8 ou plus, comme en
               mai et en octobre 2024.
             </p>
+          </>
+        )}
+      </Section>
+
+      <Section id="vent-solaire" surtitre="Météo de l'espace" titre="Vent solaire et bulletins de la NOAA">
+        {!espace ? (
+          <Indisponible service="le Space Weather Prediction Center de la NOAA" />
+        ) : (
+          <>
+            {espace.vent && (
+              <>
+                <div className="mb-4 grid gap-3 sm:grid-cols-3">
+                  <div className="panel p-5">
+                    <p className="eyebrow mb-2">Vitesse du vent solaire</p>
+                    <p className="font-display text-4xl font-bold tabular-nums">
+                      {espace.vent.vitesse === null ? "—" : formatNumber(espace.vent.vitesse, 0)}
+                      <span className="ml-1 text-base font-normal text-muted-foreground">km/s</span>
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">calme vers 400 km/s, rapide au-delà de 600</p>
+                  </div>
+                  <div className="panel p-5">
+                    <p className="eyebrow mb-2">Densité</p>
+                    <p className="font-display text-4xl font-bold tabular-nums">
+                      {espace.vent.densite === null ? "—" : formatNumber(espace.vent.densite, 1)}
+                      <span className="ml-1 text-base font-normal text-muted-foreground">protons/cm³</span>
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">habituellement entre 1 et 10</p>
+                  </div>
+                  <div className="panel p-5">
+                    <p className="eyebrow mb-2">Champ magnétique Bz</p>
+                    <p className="font-display text-4xl font-bold tabular-nums">
+                      {espace.vent.bz === null ? "—" : formatNumber(espace.vent.bz, 1)}
+                      <span className="ml-1 text-base font-normal text-muted-foreground">nT</span>
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">négatif (orienté vers le sud) : aurores plus probables</p>
+                  </div>
+                </div>
+                <p className="measure mb-8 text-sm leading-relaxed text-foreground/90">
+                  {lectureVent(espace.vent)}{" "}
+                  <span className="text-muted-foreground">
+                    Mesure du {dateLongue(espace.vent.date)} à {heure(espace.vent.date)}, par un satellite placé à 1,5 million de km de la
+                    Terre, vers le Soleil : le vent mesuré nous atteint 30 à 60 minutes plus tard.
+                  </span>
+                </p>
+              </>
+            )}
+            <h3 className="mb-3 font-display text-lg font-semibold">Bulletins des dernières 48 heures</h3>
+            {espace.bulletins.length === 0 ? (
+              <p className="text-sm text-muted-foreground">Aucun bulletin de la NOAA depuis deux jours : le Soleil est calme.</p>
+            ) : (
+              <ul className="divide-y divide-[hsl(var(--hairline))] border-y border-hairline text-sm">
+                {espace.bulletins.map((b, i) => (
+                  <li key={i} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {b.type} · {b.date.toLocaleDateString("fr-FR", { timeZone: PARIS, day: "numeric", month: "short" })} {heure(b.date)}
+                    </span>
+                    <span>{b.texte}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="legende">Bulletins traduits à partir des intitulés officiels de la NOAA ; les plus rares restent signalés sans traduction.</p>
           </>
         )}
       </Section>

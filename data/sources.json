@@ -305,7 +305,7 @@
     "url": "https://www.swpc.noaa.gov/products/planetary-k-index",
     "licence": "Données publiques (gouvernement des États-Unis)",
     "categorie": "donnees",
-    "usage": "Indice Kp planétaire mesuré et prévu, interrogé côté serveur avec un cache de 30 minutes.",
+    "usage": "Indice Kp planétaire mesuré et prévu, vent solaire et champ magnétique en temps réel (cache de 10 minutes), bulletins des 48 dernières heures traduits en français ; interrogé côté serveur.",
     "obligation": "Citer la NOAA ; ne pas laisser entendre une approbation de la NOAA."
   },
   {
@@ -398,5 +398,16 @@
     "categorie": "donnees",
     "usage": "Couverture nuageuse heure par heure (totale, basse, moyenne, haute) pour la ville choisie, interrogée côté serveur avec un cache d'une heure.",
     "obligation": "Citer Open-Meteo et la licence CC BY 4.0."
+  },
+  {
+    "id": "jpl-sbwobs",
+    "titre": "JPL Small-Body Observability API",
+    "auteur": "NASA / Jet Propulsion Laboratory, Solar System Dynamics",
+    "url": "https://ssd-api.jpl.nasa.gov/doc/sbwobs.html",
+    "licence": "Données publiques de la NASA, sans clé",
+    "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "categorie": "donnees",
+    "usage": "Comètes observables la nuit qui vient depuis Lyon : magnitude, distance, durée d'observation ; cache de 6 heures.",
+    "obligation": "Citer le JPL de la NASA comme source."
   }
 ]

@@ -3,8 +3,9 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Canvas, useThree } from "@react-three/fiber"
 import * as THREE from "three"
-import { Body, Equator, Observer } from "astronomy-engine"
+import { Body, Equator, Observer, SiderealTime } from "astronomy-engine"
 import { Minus, Plus, Search, X } from "lucide-react"
+import { useLieu } from "@/components/site/choix-lieu"
 import { Button } from "@/components/ui/button"
 import { StarPoints } from "./star-points"
 import { LabelLayer, LabelProjector, type SceneLabel } from "@/components/scene/label-layer"
@@ -59,6 +60,56 @@ function ConstellationLines({ segments }: { segments: [number, number][][] }) {
   )
 }
 
+/** Zénith du lieu à la date donnée, dans le repère des étoiles (J2000 ; écart de précession d'environ 0,3° négligé). */
+export function zenith(date: Date, latitude: number, longitude: number): THREE.Vector3 {
+  const tsl = SiderealTime(date) * 15 + longitude
+  return new THREE.Vector3(...radecToVector(tsl, latitude, 1))
+}
+
+/** Hauteur au-dessus de l'horizon (degrés) d'un point du ciel, connaissant le zénith. */
+export const hauteurDepuis = (zen: THREE.Vector3, ra: number, dec: number) =>
+  Math.asin(Math.max(-1, Math.min(1, zen.dot(new THREE.Vector3(...radecToVector(ra, dec, 1)))))) / DEG
+
+/** Sol opaque sous l'horizon et ligne d'horizon : hémisphère orienté vers le nadir. */
+function Horizon({ zen }: { zen: THREE.Vector3 }) {
+  const q = useMemo(() => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), zen), [zen])
+  const sol = useMemo(() => new THREE.SphereGeometry(R * 0.995, 64, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), [])
+  const ligne = useMemo(() => {
+    const pts: number[] = []
+    for (let i = 0; i <= 128; i++) {
+      const a = (i / 128) * Math.PI * 2
+      pts.push(Math.cos(a) * R * 0.994, 0, Math.sin(a) * R * 0.994)
+    }
+    const g = new THREE.BufferGeometry()
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3))
+    const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: "#8fb3cc", transparent: true, opacity: 0.7, depthTest: false }))
+    l.renderOrder = 11
+    return l
+  }, [])
+  return (
+    <group quaternion={q}>
+      {/* Dessiné après les étoiles et par-dessus : ce qui est sous l'horizon est caché. */}
+      <mesh geometry={sol} renderOrder={10}>
+        <meshBasicMaterial color="#0b1116" side={THREE.DoubleSide} transparent opacity={0.94} depthTest={false} depthWrite={false} />
+      </mesh>
+      <primitive object={ligne} />
+    </group>
+  )
+}
+
+/** Couleur du fond selon la hauteur du Soleil : jour, crépuscules, nuit. */
+function fondCiel(soleil: number) {
+  if (soleil > 0) return "#16304f"
+  if (soleil > -6) return "#0c1a31"
+  if (soleil > -12) return "#060e1d"
+  return "#02030a"
+}
+
+const fmtDate = (d: Date) =>
+  d.toLocaleString("fr-FR", { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(":", " h ")
+/** Valeur d'un champ datetime-local (heure de l'appareil). */
+const versChamp = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+
 /** Sélection d'une étoile au clic : l'étoile la plus brillante proche de la direction cliquée. */
 function Picker({ stars, onPick }: { stars: StarRow[]; onPick: (row: StarRow | null) => void }) {
   const { gl, camera } = useThree()
@@ -109,7 +160,12 @@ export default function SkyExplorer() {
   const [selection, setSelection] = useState<Selection | null>(null)
   const view = useRef<View>({ yaw: 83 * DEG, pitch: 0, fov: 70 }) // départ : Orion
   const goal = useRef<View | null>(null)
-  const [date] = useState(() => new Date())
+  const [date, setDate] = useState(() => new Date())
+  const [horizon, setHorizon] = useState(true)
+  const [lieu] = useLieu()
+  const zen = useMemo(() => zenith(date, lieu.latitude, lieu.longitude), [date, lieu])
+  const sousHorizon = (ra: number, dec: number) => horizon && hauteurDepuis(zen, ra, dec) < -1
+  const decaler = (ms: number) => setDate((d) => new Date(d.getTime() + ms))
 
   const stars = useMemo(() => starsFile?.etoiles ?? [], [starsFile])
   const constellations = useMemo(() => constFile?.constellations ?? [], [constFile])
@@ -131,21 +187,37 @@ export default function SkyExplorer() {
     const out: SceneLabel[] = []
     if (showNames) {
       for (const c of constellations)
-        out.push({ key: `c-${c.id}`, position: radecToVector(c.centre[0], c.centre[1], R * 0.98), text: c.nom, className: "text-[11px] uppercase tracking-wider text-sky-300/70" })
+        if (!sousHorizon(c.centre[0], c.centre[1])) out.push({ key: `c-${c.id}`, position: radecToVector(c.centre[0], c.centre[1], R * 0.98), text: c.nom, className: "text-[11px] uppercase tracking-wider text-sky-300/70" })
       for (const s of named)
-        out.push({ key: `s-${s[0]}-${s[1]}`, position: radecToVector(s[0], s[1], R * 0.98), text: nomAffiche(s[5]!), className: "pl-12 text-[11px] text-amber-100/80" })
+        if (!sousHorizon(s[0], s[1])) out.push({ key: `s-${s[0]}-${s[1]}`, position: radecToVector(s[0], s[1], R * 0.98), text: nomAffiche(s[5]!), className: "pl-12 text-[11px] text-amber-100/80" })
     }
     if (showPlanets)
       for (const p of planets)
-        out.push({
+        if (!sousHorizon(p.ra, p.dec)) out.push({
           key: `p-${p.nom}`,
           position: radecToVector(p.ra, p.dec, R * 0.97),
           text: `● ${p.nom}`,
           className: "rounded bg-black/40 px-1 text-[11px] text-orange-200",
           onClick: () => setSelection({ kind: "planete", ...p }),
         })
+    if (horizon) {
+      // Points cardinaux : nord à 12 h d'angle horaire et à 90° − latitude de déclinaison, est à TSL + 6 h, etc.
+      const tsl = Math.atan2(-zen.z, zen.x) / DEG
+      const phi = lieu.latitude
+      const cardinaux: [string, number, number][] = [
+        ["Nord", tsl + 180, 90 - phi],
+        ["Est", tsl + 90, 0],
+        ["Sud", tsl, phi - 90],
+        ["Ouest", tsl - 90, 0],
+      ]
+      for (const [t, ra, dec] of cardinaux)
+        out.push({ key: `h-${t}`, position: radecToVector(ra, dec + 2, R * 0.97), text: t, className: "font-mono text-xs font-semibold uppercase tracking-widest text-sky-200" })
+    }
     return out
-  }, [showNames, showPlanets, constellations, named, planets])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showNames, showPlanets, constellations, named, planets, horizon, zen, lieu])
+  const soleil = planets[0]
+  const hauteurSoleil = hauteurDepuis(zen, soleil.ra, soleil.dec)
 
   const lookAt = (ra: number, dec: number, fov = 40) => {
     goal.current = { yaw: ra * DEG, pitch: dec * DEG, fov }
@@ -189,15 +261,16 @@ export default function SkyExplorer() {
   return (
     <div className="relative h-full w-full" tabIndex={0} onKeyDown={onKey} aria-describedby="ciel-aide">
       <p id="ciel-aide" className="sr-only">
-        Sphère céleste vue depuis la Terre, sans horizon. Flèches pour regarder autour, plus et moins pour zoomer. Utilise la recherche ou les
+        Sphère céleste vue depuis {lieu.nom}, avec l&apos;horizon et le sol, à la date choisie. Flèches pour regarder autour, plus et moins pour zoomer. Utilise la recherche ou les
         listes sous la carte pour trouver un objet.
       </p>
       <Canvas camera={{ position: [0, 0, 0], fov: 70, near: 0.1, far: 1000 }} gl={{ alpha: false, antialias: true }} dpr={[1, 2]}>
-        <color attach="background" args={["#02030a"]} />
+        <color attach="background" args={[horizon ? fondCiel(hauteurSoleil) : "#02030a"]} />
         <SkyControls view={view} goal={goal} />
         {stars3d.length > 0 && <StarPoints stars={stars3d} radius={R} limit={limit} scale={1.8} />}
         {showLines && segments.length > 0 && <ConstellationLines segments={segments} />}
         <Picker stars={stars.filter((s) => s[2] <= limit)} onPick={(row) => row && setSelection({ kind: "etoile", row })} />
+        {horizon && <Horizon zen={zen} />}
         <LabelProjector labels={labels} layerRef={layerRef} />
       </Canvas>
       <LabelLayer labels={labels} layerRef={layerRef} />
@@ -231,7 +304,40 @@ export default function SkyExplorer() {
         )}
       </div>
 
-      <div className="absolute bottom-3 left-3 flex flex-wrap items-center gap-2 text-sm">
+      <div className="absolute bottom-3 left-3 right-3 space-y-2 text-sm">
+      <div role="group" aria-label="Date et heure du ciel" className="flex flex-wrap items-center gap-1.5">
+        <Button size="sm" variant="secondary" aria-label="Reculer d'un jour" onClick={() => decaler(-86_400_000)}>
+          −1 j
+        </Button>
+        <Button size="sm" variant="secondary" aria-label="Reculer d'une heure" onClick={() => decaler(-3_600_000)}>
+          −1 h
+        </Button>
+        <label className="flex items-center gap-2 rounded-full bg-background/75 px-3 py-1 backdrop-blur-xl">
+          <span className="sr-only">Date et heure (heure de ton appareil)</span>
+          <input
+            type="datetime-local"
+            value={versChamp(date)}
+            onChange={(e) => e.target.value && setDate(new Date(e.target.value))}
+            className="bg-transparent font-mono text-xs [color-scheme:dark]"
+          />
+        </label>
+        <Button size="sm" variant="secondary" aria-label="Avancer d'une heure" onClick={() => decaler(3_600_000)}>
+          +1 h
+        </Button>
+        <Button size="sm" variant="secondary" aria-label="Avancer d'un jour" onClick={() => decaler(86_400_000)}>
+          +1 j
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setDate(new Date())}>
+          Maintenant
+        </Button>
+        <span aria-live="polite" className="rounded-full bg-background/75 px-3 py-1.5 text-xs backdrop-blur-xl">
+          {horizon ? `${lieu.nom} · ${hauteurSoleil > 0 ? "il fait jour, les étoiles sont invisibles" : hauteurSoleil > -12 ? "crépuscule" : "nuit"}` : fmtDate(date)}
+        </span>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" variant={horizon ? "secondary" : "outline"} aria-pressed={horizon} onClick={() => setHorizon(!horizon)}>
+          Horizon
+        </Button>
         <Button size="sm" variant={showLines ? "secondary" : "outline"} aria-pressed={showLines} onClick={() => setShowLines(!showLines)}>
           Tracés
         </Button>
@@ -239,7 +345,7 @@ export default function SkyExplorer() {
           Noms
         </Button>
         <Button size="sm" variant={showPlanets ? "secondary" : "outline"} aria-pressed={showPlanets} onClick={() => setShowPlanets(!showPlanets)}>
-          Planètes du jour
+          Planètes
         </Button>
         <label className="flex items-center gap-2 rounded-full bg-background/75 px-3 py-1.5 backdrop-blur-xl">
           <span>Magnitude limite : {formatNumber(limit, 1)}</span>
@@ -251,6 +357,7 @@ export default function SkyExplorer() {
         <Button size="icon" variant="secondary" aria-label="Dézoomer" onClick={() => (view.current.fov = clampFov(view.current.fov * 1.25))}>
           <Minus className="h-4 w-4" />
         </Button>
+      </div>
       </div>
 
       {selection && (
@@ -269,7 +376,9 @@ export default function SkyExplorer() {
               <X className="h-4 w-4" />
             </Button>
           </div>
-          {selection.kind === "etoile" && <StarDetails row={selection.row} conName={conName} />}
+          {selection.kind === "etoile" && (
+            <StarDetails row={selection.row} conName={conName} hauteur={{ lieu: lieu.nom, texte: texteHauteur(hauteurDepuis(zen, selection.row[0], selection.row[1])) }} />
+          )}
           {selection.kind === "constellation" && (
             <p className="mt-2 text-muted-foreground">
               Constellation {constellations.find((c) => c.id === selection.id)?.latin} ({selection.id}). Les tracés relient les étoiles
@@ -281,7 +390,8 @@ export default function SkyExplorer() {
               <Row k="Ascension droite" v={formatRa(selection.ra)} />
               <Row k="Déclinaison" v={formatDec(selection.dec)} />
               <Row k="Distance à la Terre" v={`${formatNumber(selection.distAU, selection.distAU < 0.1 ? 5 : 3)} UA`} />
-              <p className="pt-1 text-xs text-muted-foreground">Position du {date.toLocaleDateString("fr-FR")}, calculée avec Astronomy Engine.</p>
+              <Row k={`Hauteur vue de ${lieu.nom}`} v={texteHauteur(hauteurDepuis(zen, selection.ra, selection.dec))} />
+              <p className="pt-1 text-xs text-muted-foreground">Position du {fmtDate(date)}, calculée avec Astronomy Engine.</p>
             </dl>
           )}
         </div>
@@ -299,7 +409,9 @@ function Row({ k, v }: { k: string; v: string }) {
   )
 }
 
-function StarDetails({ row, conName }: { row: StarRow; conName: Map<string, string> }) {
+const texteHauteur = (h: number) => (h < 0 ? "sous l'horizon" : `${formatNumber(h, 0)}°`)
+
+function StarDetails({ row, conName, hauteur }: { row: StarRow; conName: Map<string, string>; hauteur: { lieu: string; texte: string } }) {
   const [ra, dec, mag, ci, hip, nom, des, con, dist, spect] = row
   return (
     <dl className="mt-2 space-y-1">
@@ -312,6 +424,7 @@ function StarDetails({ row, conName }: { row: StarRow; conName: Map<string, stri
       <Row k="Indice de couleur B-V" v={ci === null ? "donnée non disponible" : formatNumber(ci, 2)} />
       <Row k="Ascension droite" v={formatRa(ra)} />
       <Row k="Déclinaison" v={formatDec(dec)} />
+      <Row k={`Hauteur vue de ${hauteur.lieu}`} v={hauteur.texte} />
       {hip !== null && <Row k="Catalogue Hipparcos" v={`HIP ${hip}`} />}
       <p className="pt-1 text-xs text-muted-foreground">Données : HYG Database v4.4 (CC BY-SA 4.0).</p>
     </dl>

@@ -10,6 +10,8 @@ import { MessierFileSchema } from "@/lib/data-schemas"
 import { evenements } from "@/lib/evenements"
 import { readPublicData } from "@/lib/public-data"
 import type { ObjetProfond } from "@/lib/ce-soir"
+import { fetchCometes } from "@/lib/cometes"
+import { formatNumber } from "@/lib/units"
 
 export const metadata: Metadata = pageMeta({
   title: "Observer ce soir",
@@ -29,7 +31,7 @@ const BORTLE: [string, string, string][] = [
   ["7 à 9", "Centre-ville", "Seules les étoiles brillantes, la Lune et les planètes restent visibles."],
 ]
 
-export default function CeSoirPage() {
+export default async function CeSoirPage() {
   const slugDe = new Map(fichesConstellations().map((f) => [f.c.id, f.slug]))
   const profonds: ObjetProfond[] = readPublicData("messier.json", MessierFileSchema).objets.map((o) => {
     const slug = o.con ? slugDe.get(codeConstellation(o.con)) : undefined
@@ -37,6 +39,9 @@ export default function CeSoirPage() {
   })
   const debut = new Date()
   const semaine = evenements(debut, new Date(debut.getTime() + 7 * 86400000))
+  // Nuit qui vient vue de Lyon : à quelques centaines de kilomètres près, la liste est la même partout en France.
+  const cometes = await fetchCometes(debut, 45.76, 4.83)
+  const accessibles = (cometes ?? []).filter((c) => c.magnitude <= 12)
 
   return (
     <PageShell wide>
@@ -47,6 +52,40 @@ export default function CeSoirPage() {
       </PageHeader>
 
       <CeSoir profonds={profonds} />
+
+      <section aria-labelledby="cometes" className="mt-16">
+        <h2 id="cometes" className="text-h2 mb-2">
+          Comètes visibles
+        </h2>
+        <p className="measure mb-6 text-muted-foreground">
+          Les comètes observables cette nuit depuis la France, à plus de 15° au-dessus de l&apos;horizon. Leur éclat est difficile à
+          prévoir : une comète peut briller deux fois plus, ou moins, que prévu.
+        </p>
+        {!cometes ? (
+          <p className="encadre">Le service du JPL de la NASA ne répond pas pour le moment. Réessaie un peu plus tard.</p>
+        ) : accessibles.length === 0 ? (
+          <p className="encadre">
+            Aucune comète assez brillante pour un instrument d&apos;amateur cette nuit
+            {cometes.length > 0
+              ? ` : la plus brillante, ${cometes[0].nom}, est à la magnitude ${formatNumber(cometes[0].magnitude, 1)}, réservée aux grands télescopes et à la photographie.`
+              : "."}
+          </p>
+        ) : (
+          <ul className="grid gap-3 md:grid-cols-2">
+            {accessibles.map((c) => (
+              <li key={c.nom} className="panel p-4">
+                <p className="font-display font-semibold">{c.nom}</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Magnitude {formatNumber(c.magnitude, 1)} :{" "}
+                  {c.magnitude <= 5 ? "visible à l'œil nu loin des villes" : c.magnitude <= 8 ? "aux jumelles" : "au télescope"}. À{" "}
+                  {formatNumber(c.distance * 149.6, 0)} millions de km de la Terre, observable {Math.floor(c.observable / 60)} h{" "}
+                  {String(c.observable % 60).padStart(2, "0")} cette nuit.
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <section aria-labelledby="semaine" className="mt-16">
         <h2 id="semaine" className="text-h2 mb-6">
@@ -113,7 +152,7 @@ export default function CeSoirPage() {
       </section>
 
       <PageSources
-        ids={["open-meteo", "celestrak", "satellite-js", "astronomy-engine", "openngc"]}
+        ids={["open-meteo", "celestrak", "satellite-js", "astronomy-engine", "openngc", "jpl-sbwobs"]}
         note="Ta position est arrondie à environ 10 km avant d'être envoyée au service météo ; elle n'est jamais enregistrée. Passages calculés dans ton navigateur."
       />
     </PageShell>

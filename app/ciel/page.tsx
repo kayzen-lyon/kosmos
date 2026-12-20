@@ -4,6 +4,7 @@ import { breadcrumbLd, pageMeta } from "@/lib/seo"
 import { JsonLd } from "@/components/site/json-ld"
 import { SceneFrame } from "@/components/scene/scene-frame"
 import { SkyExplorer } from "@/components/scene/scenes"
+import { ChoixLieu } from "@/components/site/choix-lieu"
 import { SuiteParcours } from "@/components/site/suite-parcours"
 import { PageHeader, PageShell } from "@/components/site/page-shell"
 import { PageSources } from "@/components/site/page-sources"
@@ -35,6 +36,7 @@ export default function CielPage() {
         étoile ou cherche-la par son nom.
       </PageHeader>
 
+      <ChoixLieu className="mb-4" />
       <SceneFrame
         label="Carte 3D du ciel"
         className="h-[75dvh] min-h-[480px] cadre-scene"
@@ -43,9 +45,9 @@ export default function CielPage() {
         <SkyExplorer />
       </SceneFrame>
       <p className="legende">
-        Vue de la sphère céleste entière depuis la Terre, sans horizon ni atmosphère : une partie de ces étoiles n&apos;est jamais visible
-        depuis la France. Taille des points selon l&apos;éclat (magnitude), couleur selon l&apos;indice B-V. Les planètes sont placées à
-        leur position du jour.
+        Le ciel vu depuis la ville choisie, à la date et à l&apos;heure de ton choix : le sol cache ce qui est sous l&apos;horizon (bouton
+        « Horizon » pour voir la sphère entière). Taille des points selon l&apos;éclat (magnitude), couleur selon l&apos;indice B-V. Le fond
+        s&apos;éclaircit au crépuscule et de jour, mais les étoiles restent dessinées.
       </p>
 
       <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[3fr_2fr] [&>*]:min-w-0">
