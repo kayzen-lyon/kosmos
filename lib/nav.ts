@@ -31,6 +31,7 @@ export const OUTILS: NavItem[] = [
   { href: "/participer", titre: "Participer à la recherche", description: "Classer des galaxies, signaler un bolide, compter les étoiles." },
   { href: "/enseignants", titre: "Espace enseignants", description: "Activités corrigées à imprimer, du CM1 à la première." },
   { href: "/image-du-jour", titre: "Image du jour", description: "Une image astronomique choisie chaque jour." },
+  { href: "/images-de-la-semaine", titre: "Images de la semaine", description: "Hubble, Webb et l'ESO, avec des légendes en français." },
   { href: "/asteroides", titre: "Astéroïdes proches", description: "Les astéroïdes qui passent près de la Terre cette semaine." },
   { href: "/quiz", titre: "Quiz", description: "Teste tes connaissances sur quatre niveaux." },
   { href: "/glossaire", titre: "Glossaire", description: "Les mots de l'astronomie expliqués simplement." },

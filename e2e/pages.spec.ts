@@ -26,6 +26,7 @@ const PAGES: [string, string][] = [
   ["/ciel/carte-a-imprimer", "Carte du ciel à imprimer"],
   ["/ciel/etoiles-variables", "Étoiles variables à suivre"],
   ["/participer", "Participer à la recherche"],
+  ["/images-de-la-semaine", "Images de la semaine"],
   ["/soleil", "Le Soleil aujourd'hui"],
   ["/image-du-jour", "Image du jour"],
   ["/asteroides", "Astéroïdes proches"],

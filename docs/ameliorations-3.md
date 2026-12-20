@@ -2,7 +2,7 @@
 
 ✅ fait et vérifié dans cette série · ⏳ prévu (voir la [feuille de route](feuille-de-route.md))
 
-Bilan : **82 faites**, 68 prévues. Les points prévus sont classés par phase ; aucun n'est présenté comme fait.
+Bilan : **83 faites**, 67 prévues. Les points prévus sont classés par phase ; aucun n'est présenté comme fait.
 
 ## Nouvelles fonctionnalités faites
 
@@ -119,7 +119,7 @@ Bilan : **82 faites**, 68 prévues. Les points prévus sont classés par phase ;
 102. ✅ Page « Participer » : projets Zooniverse.
 103. ✅ Signaler un bolide (FRIPON, Vigie-Ciel).
 104. ✅ Étoiles variables à suivre (Algol, Mira).
-105. ⏳ Images de la semaine Hubble, Webb et ESO, légendées en français.
+105. ✅ Images de la semaine Hubble, Webb et ESO, légendées en français.
 106. ⏳ Fiches des étoiles les plus brillantes.
 107. ⏳ Fiches des 110 objets de Messier, avec image.
 108. ⏳ Mythologie de chaque constellation, sourcée.

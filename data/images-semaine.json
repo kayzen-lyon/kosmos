@@ -1,0 +1,104 @@
+[
+  {
+    "id": "webb-potm2612a",
+    "source": "webb",
+    "date": "2026-12-18",
+    "lien": "https://esawebb.org/images/potm2612a/",
+    "image": "https://cdn.esawebb.org/archives/images/screen/potm2612a.jpg",
+    "credit": "ESA/Webb, NASA & CSA, P. Zeidler, E. Sabbi, A. Nota",
+    "titre": "NGC 602 : des étoiles cachées sortent de l'ombre",
+    "legende": "Ce paysage de nuages se trouve à 200 000 années-lumière, dans le Petit Nuage de Magellan, une petite galaxie qui tourne autour de la Voie lactée (on la voit surtout dans la constellation du Toucan). L'amas d'étoiles NGC 602 y est niché dans une bulle de gaz. Les vents de ses jeunes étoiles massives ont creusé une cavité d'environ 100 années-lumière de large. Les premières étoiles de cet amas se sont allumées il y a 4 ou 5 millions d'années."
+  },
+  {
+    "id": "hubble-potm2612a",
+    "source": "hubble",
+    "date": "2026-12-15",
+    "lien": "https://esahubble.org/images/potm2612a/",
+    "image": "https://cdn.esahubble.org/archives/images/screen/potm2612a.jpg",
+    "credit": "ESA/Hubble & NASA, R. Sahai",
+    "titre": "Le côté sombre de la naissance des étoiles",
+    "legende": "Cette scène poussiéreuse se trouve dans le Cygne, dans le « Sac à charbon du Nord ». C'est une nébuleuse obscure : on la repère parce qu'elle cache la lumière des étoiles situées derrière. Au-dessus et à droite des deux étoiles brillantes, deux petits paquets de gaz et de poussière pourraient donner naissance à des étoiles. Les deux étoiles brillantes, une étoile de type O (la classe la plus chaude) et une supergéante de type B encore plus massive, dispersent le gaz autour d'elles avec leur vent et leur rayonnement ultraviolet."
+  },
+  {
+    "id": "eso-potw2649a",
+    "source": "eso",
+    "date": "2026-12-07",
+    "lien": "https://www.eso.org/public/images/potw2649a/",
+    "image": "https://cdn.eso.org/images/screen/potw2649a.jpg",
+    "credit": "ESO/C. Fruck",
+    "titre": "Un laser pour des images plus nettes",
+    "legende": "Ce laser est celui de CaNaPy, un projet mené par l'ESO avec l'Agence spatiale européenne, installé sur un télescope d'un mètre à l'observatoire du Teide, aux Canaries. Il fait briller des atomes de sodium très haut dans l'atmosphère, ce qui crée une « étoile artificielle ». Les astronomes s'en servent comme repère pour corriger en temps réel le flou dû à la turbulence de l'air : c'est l'optique adaptative. La nouveauté : CaNaPy corrige aussi le faisceau pendant sa montée, pour obtenir une étoile artificielle plus petite, donc des images plus nettes."
+  },
+  {
+    "id": "webb-potm2611a",
+    "source": "webb",
+    "date": "2026-12-03",
+    "lien": "https://esawebb.org/images/potm2611a/",
+    "image": "https://cdn.esawebb.org/archives/images/screen/potm2611a.jpg",
+    "credit": "ESA/Webb, NASA & CSA, M. Reiter",
+    "titre": "Des étoiles poids lourds au cœur de la nébuleuse de la Carène",
+    "legende": "Cette image de la caméra infrarouge NIRCam de Webb couvre plus de 40 années-lumière de la nébuleuse de la Carène, à 7 500 années-lumière de nous. La grosse étoile bleue la plus à droite du groupe s'appelle WR 25 : c'est un système de trois étoiles, dont une étoile de Wolf-Rayet environ 60 fois plus massive que le Soleil et plus d'un million de fois plus lumineuse. Son rayonnement et ses vents ont sculpté les piliers de gaz qui s'élèvent des nuages dorés, à droite."
+  },
+  {
+    "id": "eso-potw2648a",
+    "source": "eso",
+    "date": "2026-11-30",
+    "lien": "https://www.eso.org/public/images/potw2648a/",
+    "image": "https://cdn.eso.org/images/screen/potw2648a.jpg",
+    "credit": "ESO",
+    "titre": "Il y a 60 ans, la toute première lumière de l'ESO",
+    "legende": "Le 30 novembre 1966, un télescope d'un mètre installé à La Silla, au Chili, recevait sa « première lumière » : la première de tous les télescopes de l'ESO. À gauche, un dessin paru dans le premier Bulletin de l'ESO en 1966 ; à droite, une photo prise en 1968. Jusqu'en 1994, ce télescope a mesuré l'éclat des étoiles d'amas de notre galaxie et des Nuages de Magellan, puis il a cartographié le ciel austral en infrarouge. La montagne doit son nom de La Silla, « la selle », à sa forme."
+  },
+  {
+    "id": "hubble-potm2611a",
+    "source": "hubble",
+    "date": "2026-11-24",
+    "lien": "https://esahubble.org/images/potm2611a/",
+    "image": "https://cdn.esahubble.org/archives/images/screen/potm2611a.jpg",
+    "credit": "ESA/Hubble & NASA, E. Peng, D. Thilker and the MAUVE-HST Team",
+    "titre": "NGC 4394, une galaxie à barre",
+    "legende": "NGC 4394 est une galaxie spirale située à environ 55 millions d'années-lumière, dans la constellation de la Chevelure de Bérénice. Elle fait partie de l'amas de la Vierge, l'amas de galaxies le plus proche de nous, qui en compte plus de 1 000. Avec sa barre d'étoiles au centre et ses bras en spirale, elle ressemble à ce que serait notre Voie lactée vue de face. Environ 65 % des galaxies spirales proches ont une barre : elle apparaîtrait quand le disque d'étoiles devient instable et que les orbites des étoiles s'allongent."
+  },
+  {
+    "id": "eso-potw2647a",
+    "source": "eso",
+    "date": "2026-11-23",
+    "lien": "https://www.eso.org/public/images/potw2647a/",
+    "image": "https://cdn.eso.org/images/screen/potw2647a.jpg",
+    "credit": "ALMA(ESO/NAOJ/NRAO)/W. Vlemmings et al.",
+    "titre": "L'éruption géante de Mira",
+    "legende": "La tache lumineuse au centre est la surface de Mira A, une géante rouge située à environ 330 années-lumière, dans la constellation de la Baleine, photographiée par le réseau de radiotélescopes ALMA. On voit aussi une immense boucle de matière projetée jusqu'à 10 unités astronomiques de l'étoile, à peu près la distance du Soleil à Saturne. Cette éruption, plus énergique que les plus fortes éruptions d'étoiles connues, montre que ces géantes ne perdent pas leur matière seulement par un vent doux et continu.",
+    "lienKosmos": { "href": "/ciel/etoiles-variables", "texte": "Observer Mira soi-même" }
+  },
+  {
+    "id": "eso-potw2646a",
+    "source": "eso",
+    "date": "2026-11-16",
+    "lien": "https://www.eso.org/public/images/potw2646a/",
+    "image": "https://cdn.eso.org/images/screen/potw2646a.jpg",
+    "credit": "L. Sbordone/ESO",
+    "titre": "La Lune et Vénus au lever du jour",
+    "legende": "Un fin croissant de Lune et, juste en dessous, Vénus se lèvent ensemble au-dessus des Andes, à l'aube du 7 novembre 2026, vus depuis l'observatoire de Paranal, au Chili. À l'horizon, le volcan Llullaillaco, haut de plus de 6 700 m et situé à environ 190 km, porte un petit chapeau de nuages. Les deux astres semblent se toucher, mais Vénus était à environ 45 millions de km, plus de 100 fois plus loin que la Lune (390 000 km). Dans un télescope, Vénus aurait montré elle aussi un croissant."
+  },
+  {
+    "id": "eso-potw2645a",
+    "source": "eso",
+    "date": "2026-11-09",
+    "lien": "https://www.eso.org/public/images/potw2645a/",
+    "image": "https://cdn.eso.org/images/screen/potw2645a.jpg",
+    "credit": "J. Rodrigues/ESO",
+    "titre": "La Voie lactée au-dessus de La Silla",
+    "legende": "La bande de la Voie lactée traverse le ciel du Chili au-dessus du télescope danois de 1,54 m de l'observatoire de La Silla. En bas brille en rose la nébuleuse de la Carène ; en haut, la nébuleuse de la Lagune. Les taches sombres sont des nuages de poussière qui cachent la lumière du centre de notre galaxie. La lueur verte n'est pas de la pollution lumineuse : c'est une lueur naturelle de l'atmosphère, invisible à l'œil nu mais visible sur les photos.",
+    "lienKosmos": { "href": "/galaxies", "texte": "La Voie lactée sur Kosmos" }
+  },
+  {
+    "id": "webb-potm2610a",
+    "source": "webb",
+    "date": "2026-10-22",
+    "lien": "https://esawebb.org/images/potm2610a/",
+    "image": "https://cdn.esawebb.org/archives/images/screen/potm2610a.jpg",
+    "credit": "ESA/Webb, NASA & CSA, E. Sabbi, M. Zamani (ESA/Webb). Acknowledgement: M. H. Özsaraç",
+    "titre": "N159, un chaudron où naissent des étoiles",
+    "legende": "N159 est une région de formation d'étoiles du Grand Nuage de Magellan, une galaxie satellite de la Voie lactée, à 161 000 années-lumière. L'image couvre environ 230 années-lumière. Des nuages de gaz froid s'y effondrent et forment des étoiles très chaudes, dont le rayonnement ultraviolet arrache les électrons du gaz autour d'elles. Les nuages orangés viennent de molécules contenant du carbone ; les zones bleu pâle, de l'hydrogène ionisé."
+  }
+]

@@ -8,7 +8,7 @@ import { FICHES } from "@/lib/enseignants"
 /** Plan du site : la date est celle de la construction, le contenu ne changeant qu'à chaque déploiement. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const maintenant = new Date()
-  const quotidien = new Set(["/lune", "/lune/calendrier", "/en-direct", "/image-du-jour", "/asteroides", "/soleil", "/evenements", "/ce-soir", "/ciel-du-mois"])
+  const quotidien = new Set(["/lune", "/lune/calendrier", "/en-direct", "/image-du-jour", "/asteroides", "/soleil", "/evenements", "/ce-soir", "/ciel-du-mois", "/images-de-la-semaine"])
   const entree = (href: string, priority: number): MetadataRoute.Sitemap[number] => ({
     url: new URL(href, SITE.url).toString(),
     lastModified: maintenant,

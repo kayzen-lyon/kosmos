@@ -459,5 +459,16 @@
     "categorie": "textes",
     "usage": "Signaler un bolide observé en France et participer à la recherche de météorites.",
     "obligation": "Aucune (simples liens)."
+  },
+  {
+    "id": "eso-images",
+    "titre": "ESO — photo de la semaine",
+    "auteur": "Observatoire européen austral (ESO)",
+    "url": "https://www.eso.org/public/images/potw/",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://www.eso.org/public/outreach/copyright/",
+    "categorie": "images",
+    "usage": "Photo de la semaine de l'ESO (page Images de la semaine), avec une légende adaptée en français.",
+    "obligation": "Afficher le crédit exact sous chaque image ; signaler l'adaptation du texte."
   }
 ]
