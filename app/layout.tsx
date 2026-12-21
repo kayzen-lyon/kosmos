@@ -65,6 +65,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="dns-prefetch" href="https://cdn.esahubble.org" />
         <link rel="dns-prefetch" href="https://cdn.esawebb.org" />
         <JsonLd data={siteLd()} />
+        {/* Sillage : mesure d'audience KAYZEN, sans cookie ni bandeau. */}
+        <script defer src="https://sillage.kayzen-lyon.com/s.js" />
       </head>
       <body className="min-h-dvh font-sans antialiased">
         <SiteHeader />

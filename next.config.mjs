@@ -4,12 +4,13 @@
  */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  // Sillage (mesure d'audience KAYZEN sans cookie) : chargement de s.js et envoi des visites.
+  "script-src 'self' 'unsafe-inline' https://sillage.kayzen-lyon.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "media-src 'self' https:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://sillage.kayzen-lyon.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
