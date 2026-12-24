@@ -73,6 +73,9 @@ export function SiteFooter() {
             <Link href="/confidentialite" className="transition-colors hover:text-foreground">
               Confidentialité
             </Link>
+            <Link href="/accessibilite" className="transition-colors hover:text-foreground">
+              Accessibilité
+            </Link>
             <a href="https://github.com/kayzen-lyon/kosmos" className="transition-colors hover:text-foreground">
               Code source (licence MIT)
             </a>

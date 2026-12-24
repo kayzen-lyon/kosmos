@@ -42,7 +42,7 @@ export const SITE = {
   nom: "Kosmos",
   editeur: "KAYZEN",
   editeurUrl: "https://kayzen-lyon.com",
-  slogan: "Explorer l'Univers, du Système solaire aux galaxies lointaines",
+  slogan: "Explorer l'Univers, des planètes aux galaxies",
   description:
     "Site éducatif en français pour découvrir le Système solaire, les étoiles, les galaxies et les exoplanètes, avec des scènes 3D et des données ouvertes sourcées.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
