@@ -33,6 +33,8 @@ const PAGES: [string, string][] = [
   ["/quiz", "Quiz"],
   ["/glossaire", "Glossaire"],
   ["/sources", "Sources et licences"],
+  ["/mentions-legales", "Mentions légales"],
+  ["/confidentialite", "Confidentialité"],
 ]
 
 for (const [path, titre] of PAGES) {
@@ -45,7 +47,7 @@ for (const [path, titre] of PAGES) {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(titre)
     await expect(page.locator("html")).toHaveAttribute("lang", "fr")
     // Chaque page de contenu se termine par l'encadré « Sources de cette page ».
-    if (path !== "/" && path !== "/sources") await expect(page.getByRole("heading", { name: "Sources de cette page" })).toBeVisible()
+    if (!["/", "/sources", "/mentions-legales", "/confidentialite"].includes(path)) await expect(page.getByRole("heading", { name: "Sources de cette page" })).toBeVisible()
     // Les scènes WebGL sont exclues de l'analyse axe (canvas sans contenu textuel) ; leurs alternatives texte, elles, sont analysées.
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).exclude("canvas").analyze()
     expect(axe.violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([])

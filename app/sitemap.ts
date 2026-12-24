@@ -23,6 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...PLANETS.map((p) => entree(`/planetes/${p.slug}`, 0.7)),
     ...fichesConstellations().map((f) => entree(`/ciel/constellations/${f.slug}`, 0.6)),
     ...OUTILS.map((o) => entree(o.href, o.href === "/sources" ? 0.4 : 0.6)),
+    entree("/mentions-legales", 0.2),
+    entree("/confidentialite", 0.2),
     ...moisArchives().map((m) => entree(`/ciel-du-mois/${m}`, 0.5)),
     ...FICHES.map((f) => entree(`/enseignants/${f.slug}`, 0.5)),
   ]

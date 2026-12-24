@@ -67,6 +67,12 @@ export function SiteFooter() {
             <Link href="/sources" className="transition-colors hover:text-foreground">
               Sources et licences
             </Link>
+            <Link href="/mentions-legales" className="transition-colors hover:text-foreground">
+              Mentions légales
+            </Link>
+            <Link href="/confidentialite" className="transition-colors hover:text-foreground">
+              Confidentialité
+            </Link>
             <a href="https://github.com/kayzen-lyon/kosmos" className="transition-colors hover:text-foreground">
               Code source (licence MIT)
             </a>
