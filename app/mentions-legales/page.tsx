@@ -12,13 +12,13 @@ export const metadata: Metadata = pageMeta({
 
 /** Identité reprise des mentions légales de www.kayzen-lyon.com. */
 const EDITEUR: [string, string][] = [
-  ["Éditeur", "Tarek BELHADJ, entrepreneur individuel, sous le nom commercial KAYZEN"],
+  ["Éditeur", "M. BELHADJ, entrepreneur individuel, sous le nom commercial KAYZEN"],
   ["Siège", "6 rue Pierre Termier, 69009 Lyon, France"],
   ["SIRET", "493 857 262 00098"],
   ["TVA", "TVA non applicable, art. L. 233-3 du CIBS"],
   ["Téléphone", "+33 4 87 77 68 61"],
   ["Courriel", "contact@kayzen-lyon.fr"],
-  ["Directeur de la publication", "Tarek BELHADJ"],
+  ["Directeur de la publication", "M. BELHADJ"],
 ]
 
 const HEBERGEUR: [string, string][] = [
