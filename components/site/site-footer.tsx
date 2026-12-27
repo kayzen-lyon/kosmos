@@ -4,6 +4,22 @@ import { OUTILS, PARCOURS, SITE } from "@/lib/nav"
 export function SiteFooter() {
   return (
     <footer className="grain relative overflow-hidden border-t border-hairline bg-[hsl(232_40%_4%)]">
+      {/* Avis demandé à tous, sans contrepartie : la gratuité ne dépend jamais d'un avis (règles de Google). */}
+      <div className="border-b border-hairline">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          <p className="max-w-3xl text-sm leading-relaxed text-white/80">
+            <strong className="font-semibold text-white">{"Kosmos est gratuit et s'explore sans compte."}</strong> {"Ce site vous a été utile ? Votre avis Google, positif ou non, aide d'autres personnes à nous découvrir."}
+          </p>
+          <div className="flex shrink-0 flex-wrap gap-x-6">
+            <a href="https://www.kayzen-lyon.com/avis-google" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline underline-offset-4 transition-colors hover:text-white">
+              {"Laisser un avis Google"} <span className="sr-only">{"(nouvel onglet)"}</span>
+            </a>
+            <a href="https://www.kayzen-lyon.com/produits" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline underline-offset-4 transition-colors hover:text-white">
+              {"Tous les outils KAYZEN"} <span className="sr-only">{"(nouvel onglet)"}</span>
+            </a>
+          </div>
+        </div>
+      </div>
       <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-16 text-sm sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
         <div className="space-y-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
