@@ -88,7 +88,7 @@ pnpm run deploy                        # build OpenNext + déploiement
 - **URL du site** : définir `NEXT_PUBLIC_SITE_URL` (URL publique, sans `/` final) avant le build, pour le sitemap et les balises
   Open Graph.
 - **Cache** : les pages sont servies depuis un espace KV (`NEXT_INC_CACHE_KV`) que Wrangler crée automatiquement au premier
-  déploiement.
+  déploiement. Chaque copie est effacée au bout de 8 jours (`lib/cache-kv.ts` et `scripts/expiration-cache.mjs`).
 - **Essai local du Worker** : `pnpm preview` (build OpenNext puis serveur local sur le moteur de Cloudflare).
 - **Windows** : `.npmrc` contient `node-linker=hoisted`. Sans ce réglage, le bundle OpenNext embarque une version non
   corrigée de Next.js et le Worker plante.

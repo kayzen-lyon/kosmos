@@ -18,7 +18,7 @@
     "textures:download": "tsx scripts/textures-download.ts",
     "data:generate": "pnpm stars:generate && pnpm constellations:generate && pnpm deepsky:generate && pnpm exoplanets:generate",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy": "opennextjs-cloudflare build && node scripts/expiration-cache.mjs && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
