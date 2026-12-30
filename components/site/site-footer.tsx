@@ -14,6 +14,9 @@ export function SiteFooter() {
             <a href="https://www.kayzen-lyon.com/avis-google" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline underline-offset-4 transition-colors hover:text-white">
               {"Laisser un avis Google"} <span className="sr-only">{"(nouvel onglet)"}</span>
             </a>
+            <a href="https://zip.kayzen-lyon.com/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline underline-offset-4 transition-colors hover:text-white">
+              {"K. Zip"} <span className="sr-only">{"(nouvel onglet)"}</span>
+            </a>
             <a href="https://www.kayzen-lyon.com/produits" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-semibold text-white underline underline-offset-4 transition-colors hover:text-white">
               {"Tous les outils KAYZEN"} <span className="sr-only">{"(nouvel onglet)"}</span>
             </a>
