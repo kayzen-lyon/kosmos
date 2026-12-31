@@ -86,6 +86,9 @@ export function SiteFooter() {
             <Link href="/sources" className="transition-colors hover:text-foreground">
               Sources et licences
             </Link>
+            <a href="https://contact.kayzen-lyon.com/kosmos" className="transition-colors hover:text-foreground">
+              Contact
+            </a>
             <Link href="/mentions-legales" className="transition-colors hover:text-foreground">
               Mentions légales
             </Link>

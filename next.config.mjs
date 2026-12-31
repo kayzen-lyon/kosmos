@@ -42,6 +42,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Formulaire de contact commun aux sites KAYZEN.
+  async redirects() {
+    return [{ source: "/contact", destination: "https://contact.kayzen-lyon.com/kosmos", permanent: false }]
+  },
   async headers() {
     return [{ source: "/:path*", headers: securite }]
   },
