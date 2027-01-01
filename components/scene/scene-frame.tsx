@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState, type ReactNode } from "react"
+import { apresPremierAffichage } from "@/lib/first-display"
 
 function hasWebGL(): boolean {
   try {
@@ -27,7 +28,7 @@ export function SceneFrame({
   className?: string
 }) {
   const [webgl, setWebgl] = useState<boolean | null>(null)
-  useEffect(() => setWebgl(hasWebGL()), [])
+  useEffect(() => apresPremierAffichage(() => setWebgl(hasWebGL())), [])
 
   return (
     <section aria-label={label} className={`relative overflow-hidden bg-black ${className}`}>
